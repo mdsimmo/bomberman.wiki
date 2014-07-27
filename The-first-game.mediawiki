@@ -1,0 +1,21 @@
+A quick start quide to start playing bomberman in minecraft...
+
+=== Prerequisites ===
+* [[Installation|Install bomberman]]
+
+=== Starting the game ===
+# Type <code>create-game mygame</code>. You should now see a structure in frount of you. This will be the arena that you will play bomberman in.
+# Type <code>join-game mygame</code>. You will be teleported into the game and unable to move.
+# Get your friends to type the previous command also.
+# Type <code>start-game mygame</code>. The game should start.
+
+=== Playing the game ===
+* Place TNT on the ground. Three seconds later, the TNT will blow up in a flaming "+" pattern. If you are hit by the flames, you loose one heart.
+* Dirt will be destroyed by the explosion.
+* Continue destroying dirt until you find your opponent. Dirt will occationally drop items:
+** TNT - helps you blow things up faster
+** Blaze powder - makes your bombs bigger
+** Instant health - resores a life
+** Swiftness - gives you extra speed for 10 seconds
+* Try to kill the opponent with your TNT.
+* Whoever dies last will claim the [[awards|prize]].
