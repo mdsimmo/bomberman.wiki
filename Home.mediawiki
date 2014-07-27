@@ -3,7 +3,8 @@ Welcome to the Bomberman wiki!
 ;Documentation:
 * [[Commands]]
 * [[Permissions]]
-* [[Style]]s
+* [[Style|styles]]
+* [[Config]]
 
 ;Tutorials:
 * [[The first game]]
