@@ -1,0 +1,18 @@
+=== Winner's prize ===
+The prize will be awarded to who ever is the last player standing. The amount of kills is irrelevant. The prize can be either a set amount (eg, three diamonds) or it can be a pot. A pot is when the winner gets the sum of the players' entry fares.
+
+==== Setting the prize ====
+The default fare can be changed in the [[config]]. It can also be changed for individual games through the <code>prize</code> command:
+* <code>prize <game></code> - gets the game's prize
+* <code>prize set <game> pot</code> - winner gets the pot
+* <code>prize set <game> <material> <amount></code> - winner gets a fixed amount
+* <code>prize set <game> none</code> - no prize is given
+
+=== Entry fare ===
+Bomberman allows for ops to charge players to join a game. When a fare is set then before a player joins, he must have the fare in his inventory. The player will not get the amount back if the game is reset, stopped or he leaves.
+
+==== Setting the fare ====
+Like the prize, the default fare can be set in the [[config]] and individual games can be configured with the <code>fare</code> command:
+* <code>fare <game></code> - gets the game's entry fare
+* <code>fare set <game> <material> <amount></code> - set the game's entry fare
+* <code>fare set <game> none</code> - no entry fare
