@@ -1,0 +1,10 @@
+Welcome to the Bomberman wiki!
+
+;Documentation:
+* [[Commands]]
+* [[Permissions]]
+* [[Styles]]
+
+;Tutorials:
+* [[The first game]]
+* [[Creating a styles]]
