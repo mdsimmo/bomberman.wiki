@@ -38,4 +38,4 @@ To share the style, just copy the file and give it to whoever you want. To insta
 === Some notes ===
 * Creating a very large style may cause significant lag to the server
 * To advoid the style becoming infinitely big; dirt, stone, sand, gravel, leaves, grass, water and lava are ignored from the structure detection. However, they can still become part of a structure if they are surrounded by  other blocks.
-* Generating a large building will **not** cause the server to lag since it is generated over several ticks.
+* Generating a large building will ''not'' cause the server to lag since it is generated over several ticks.
