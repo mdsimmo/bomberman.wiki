@@ -1,0 +1,41 @@
+=== Overview ===
+In bomberman, what the arena looks like is called a "style". By using styles, all the blocks in a structure are recored so players can blow the the building up and then have them regenerate. Styles are fully customisable by ops.
+
+Once created, a style may be used to build as many arenas as the player wants.
+
+Styles can also be shared with the world.
+
+=== Creating a style  ===
+To create a style:
+# Build a structure. Use wool to mark spawn points. (Future versions will use colored wool to mark teams)
+# Look at the structure
+# Type <code>create-style <style></code> where <code>style</code> is the some unique identifier for your style (eg, <code>darkcastle</code> or <code>clasicwood</code>) (no spaces alowed)
+# Go to where you want you're game and type <code>create-game <gameID> <style></code> where <code>gameID<code> is a identifier for your game and <code>style</code> is the name of the style you just created
+# You now have your very own bomberman game with your own style :)
+
+==== A shortcut ====
+Once you've built you're arena for the first time, if you want that specific structure to become an arena, you can use <code>convert-to-game</code> to quickly make it into an arena:
+# Build the structure as before
+# look at the structure
+# Type <code>convert-to-game <gameID></code>. The building is now a playable arena.
+# You're done
+
+=== Changing a style ===
+If you want to change how your game looks, it's easy to change the arenas style.
+# Type <code>set-style <gameID> <newStyle></code>
+# That's it :D
+
+=== Repairing a game ===
+Once you've played a round, the board may be slightly damage. To repair this, just type <code>reset-game <gameID></code> and the board will restore itself to tip-top condition. 
+
+If you decide you don't like the game being where it is anymore. You can type <code>destroy-game <gameID></code> and the arena will be reverted back into the natural landscape.
+
+=== Sharing a style ===
+All styles are saved in the "/plugin/bomberman/" directory. All style files end in ".board". Some styles will end in ".old.board" which are styles that hold how the world looked before the arena was built.
+
+To share the style, just copy the file and give it to whoever you want. To install a style, just copy the ile into the "/plugin/bomberman/" directory. No reload of the server is needed for the style to be registered.
+
+=== Some notes ===
+* Creating a very large style may cause significant lag to the server
+* To advoid the style becoming infinitely big; dirt, stone, sand, gravel, leaves, grass, water and lava are ignored from the structure detection. However, they can still become part of a structure if they are surrounded by  other blocks.
+* Generating a large building will **not** cause the server to lag since it is generated over several ticks.
