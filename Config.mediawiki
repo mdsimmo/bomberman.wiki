@@ -1,0 +1,8 @@
+Like most bukkit plugins, the config.yml file contains some options for the game. This is a list of all the options:
+
+* lives - the amount of lives a player should start with when they join a game
+* bombs - the amount of bombs a player starts with when the join a game
+* power - the power the player starts with when joining a game
+* defaultstyle - the style that will be used when a player issues the <code>create-game</code> command without specifying a style
+* stake - the amount that players have to pay to get into a game
+* prize - the amount the players get when they win the game
