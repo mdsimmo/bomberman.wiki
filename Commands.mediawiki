@@ -1,0 +1,56 @@
+= Commands =
+
+A list of all the bomberman commands:
+
+; create-game gameID [style]
+* Description: Builds the arena to play in. 
+* Arguments:
+** gameID: How all future commands should reference the game. 
+** style: The [[style]] to build the arena in. If not specified, it will become the default style (which is specified in the [[config]]). The style can be changed later using "set-style".
+* Permission: bomberman.op
+
+; convert-to-game gameID
+* Description: Turns the structure that you are looking at into a bomberman arena.
+* Arguments:
+** gameID: How all future commands should reference the game.
+* Permission: bomberman.op
+
+; destroy-game gameID
+* Desctiption: Completely destroys the given game. All blocks are reverted to how they where before the arena was built.
+* Permission: bomberman.op
+
+; reset-game gameID
+* Descripiton: Resores the game to a pristine state; any remaining players are kicked from the game and any broken blocks a repaired. No rewards are given.
+* Permission: bomberman.op
+
+; join-game gameID
+* Description: Makes you join the game. You will be unable to move until the game starts
+* Permission: bomberman.player
+
+; leave-game
+* Description: Makes you leave the game
+* Permission: bomberman.player
+
+; start-game gameID
+* Description: Starts the given game
+* Permission: bomberman.op (must be an op or else players can easilly farm the prize reward)
+
+; stop-game gameID
+* Description: Stops the given game
+* Permission: bomberman.op
+
+; list-games
+* Description: Shows all the current games' id, number of players joined and current status.
+* Permission: bomberman.player
+
+; create-style style
+* Description: creates a new style with the given name. See [[Style]] for more info.
+* Permission: bomberman.op
+
+; set-style gameID style
+* Desription: Sets the given game's style to be the given style. See [[Style]] for more info.
+* Permission: bomberman.op
+
+; list-styles
+* Description: Shows all the styles that are currently installed on the server
+* Permission: bomberman.op (there is no need for a player to see the installed styles)
