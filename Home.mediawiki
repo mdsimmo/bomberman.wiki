@@ -1,11 +1,7 @@
 Welcome to the Bomberman wiki!
 
-;Documentation:
+* [[The first game]]
 * [[Commands]]
 * [[Style|styles]]
 * [[Config]]
 * [[Awards]]
-
-;Tutorials:
-* [[The first game]]
-* [[Creating a styles]]
