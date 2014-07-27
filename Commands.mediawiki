@@ -1,5 +1,3 @@
-= Commands =
-
 A list of all the bomberman commands:
 
 ; create-game gameID [style]
