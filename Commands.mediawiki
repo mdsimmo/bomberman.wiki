@@ -94,7 +94,7 @@ A list of all the bomberman commands:
 ** <code>fare gameID</code> - view the game's entry fare
 ** <code>fare gameID none</code> - no entry fare
 ** <code>fare gameID material amount</code> - sets the game's fare
-* Description: Sets what players have to pay to join
+* Description: Sets what players have to pay to join. See [[awards]] for more info.
 * Permission:
 ** bomberman.player to view
 ** bomberman.op to set/view
