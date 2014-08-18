@@ -3,7 +3,7 @@ Like most bukkit plugins, the config.yml file contains the options for games.
 This is a list of all the options:
 
 === Game options ===
-All these settings can be overriden in the individual game files with the exception of "default style".
+All these settings can be overriden in the individual game files.
 
 * stake:
 ** prize - an iItemStack specifying what the winner of a game should get
@@ -19,7 +19,7 @@ All these settings can be overriden in the individual game files with the except
 * drops:
 ** items - a list of ItemStacks stating which items can be dropped by blocks. The "amount" of the ItemStack states the relative chance of that ItemStack dropping (only one item will every be dropped)
 ** chance - the chance for any one of the random items to drop
-blocks: (override this in the arena's savefile, not in the game's)
+* blocks: (override this in the arena's savefile, not in the game's)
 ** drop - which blocks will drop something when they are destroyed
 ** destructable - which blocks are destructable. All non-solid blocks are in this category regardless.
 * timeout:
