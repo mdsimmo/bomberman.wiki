@@ -30,7 +30,7 @@ Description: Sets specific atributes about the game.
 
 Usage: <code>bm game set <atribute> <value></code>
 
-Permission: bomberman.dictate
+Permission: bomberman.dictator
 
 ==== Force ====
 Description: Contains commands that the game would normally do by itself
@@ -84,7 +84,7 @@ Usage:
 ** <code>fire</code> - protects the arena from fire damage
 ** <code>explosion</code> - protects from any type of explosion
 
-Permission: bomberman.dictate
+Permission: bomberman.dictator
 
 ==== List ====
 Description: Lists all games
