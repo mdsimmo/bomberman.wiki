@@ -1,4 +1,4 @@
-A list of all the bomberman commands:
+A list of all the bomberman commands in Bomberman-v0.0.2:
 
 === Game creation ===
 ====== Create-game ======
