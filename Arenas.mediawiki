@@ -36,7 +36,8 @@ If you want to only make small changes to the arena, then you can:
 # Changes saved
 
 ==== Large changes ====
-''' Note that you should never make an arena bigger if the arena is being used by a game'''
+'' Note: you should not make an arena's boundries bigger if the arena is being used by a game''
+
 Larger changes can be done by:
 # Make your changes
 # Look at the arena
