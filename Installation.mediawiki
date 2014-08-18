@@ -6,6 +6,7 @@ Bomberman has no dependencies on other plugins, however, there may be issues usi
 === Installation ===
 Installation is simple:
 # Download the latest version of bomberman from [http://dev.bukkit.org/bukkit-plugins/bomberman/files/ here]
+# Stop the server
 # Move the downloaded file into the "plugin" directory
-# Reload bukkit (type <code>/reload</code>)
+# Start the server
 # Start playing
