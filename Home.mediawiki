@@ -3,6 +3,6 @@ Welcome to the Bomberman wiki!
 * [[The first game]]
 * [[Installation]]
 * [[Commands]]
-* [[Style|styles]]
+* [[Arenas]]
 * [[Config]]
 * [[Awards]]
