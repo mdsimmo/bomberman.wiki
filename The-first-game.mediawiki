@@ -4,10 +4,11 @@ A quick start quide to start playing bomberman in minecraft...
 * [[Installation|Install bomberman]]
 
 === Starting the game ===
-# Type <code>create-game mygame</code>. You should now see a structure in frount of you. This will be the arena that you will play bomberman in.
-# Type <code>join-game mygame</code>. You will be teleported into the game and unable to move.
-# Get your friends to type the previous command also.
-# Type <code>start-game mygame</code>. The game should start.
+# Type <code>/bm game create mygame</code>. You should now see a structure in frount of you. This will be the arena that you will play bomberman in.
+# Type <code>/bm game join mygame</code>. You will be teleported into the game and unable to move.
+# Get your friends to type the previous command too.
+# Once 2 players have joined, you should be alerted that the game is about to start in 30 seconds.
+# If you want the game to start quicker, type <code>/bm game force start mygame</code>
 
 === Playing the game ===
 * Place TNT on the ground. Three seconds later, the TNT will blow up in a flaming "+" pattern. If you are hit by the flames, you loose one heart.
