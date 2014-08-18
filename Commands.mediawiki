@@ -1,6 +1,6 @@
 A list of all commands:
 
-'''Note: the <code>game</code> paramiter is not needed. It will automatically default to the last game that you interacted with.'''
+'''Note: the <code>game</code> paramiter is not needed one you have interacted with a game. It will automatically default to the last game that you interacted with.'''
 
 == Bm ==
 === Game ===
@@ -38,7 +38,7 @@ Description: Contains commands that the game would normally do by itself
 ===== Start =====
 Description: Forces the game to start. This will normally happen once the minimum amount of players have joined.
 
-Usage: <code>bm game force start <game>
+Usage: <code>bm game force start <game></code>
 
 Permission: bomberman.operator
 
@@ -46,14 +46,14 @@ Permission: bomberman.operator
 ===== Stop =====
 Description: Forces the game to stop. This will normally happen once all but one player has died
 
-Usage: <code>bm game force stop <game>
+Usage: <code>bm game force stop <game></code>
 
 Permission: bomberman.operator
 
 ===== Reset =====
 Description: Forces the game to reset; ie, rebuild the arena to a pristine state. This will normally happen directly after a game has finished.
 
-Usage: <code>bm game force reset <game>
+Usage: <code>bm game force reset <game></code>
 
 Permission: bomberman.operator
 
