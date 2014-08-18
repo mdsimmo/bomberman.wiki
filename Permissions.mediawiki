@@ -24,3 +24,8 @@ Bomberman has several permissions that players can have. For exact commands that
 * Permission: <code>bomberman.arena</code>
 * Description: lets players create and edit arenas
 * Default: ops
+
+=== Protection void ===
+* Permission: <code>bomberman.void-protection</code>
+* Description: player is not effected by the anti-grief protections put on a game
+* Default: ops
