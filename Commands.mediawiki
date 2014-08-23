@@ -113,9 +113,10 @@ Permission: bomberman.arena
 Description: Any blocks placed/destroyed by the player will be editting in the game's arena. This will effect all games that reference that arena.
 
 Usage: 
-* <code>bm arena edit <game></code> - starts editmode (must be called '''before''' placing the blocks)
-* <code>bm arena edit save/discard</code> - saves/discards changes
-
+* <code>bm arena edit <game></code> - starts edi tmode (must be called '''before''' placing the blocks)
+* <code>bm arena edit save</code> - saves changes made
+* <code>bm arena edit discard</code> - removes all changes
+* <code>bm arena edit ignore</code> - exit edit mode without saving changes
 
 ==== List ====
 Description: Lists all the possible arenas
