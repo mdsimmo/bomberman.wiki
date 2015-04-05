@@ -1,3 +1,5 @@
+** This functionality is for the next (unreleased) release **
+
 Almost all messages and command names in Bomberman are fully customisable to suit whatever language/preferences your sever uses. This page details how to create your own translation.
 
 ## The file
