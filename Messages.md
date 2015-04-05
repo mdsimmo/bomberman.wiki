@@ -1,3 +1,62 @@
+Almost all messages and command names in Bomberman are fully customisable to suit whatever language/preferences your sever uses. This page details how to create your own translation.
+
+## The file
+To create a translation, create a new text file in the /plugins/bomerman/ directory. For Bomberman to find the file, the file needs to end in ".lang". Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is an example language file:
+
+    # Specify the backup language (optional)
+    language-default: english
+    format:
+      message: {message}
+      heading: ====== {title} ======
+    word:
+      commands: Sub commands
+
+## Message syntax
+Bomberman uses it's own little syntax for ease of writing messages.
+
+### Colors
+Messages can be colored like so:
+    {Green|my message is {Blue|multi} color }
+Note that this is much better than the [formatting codes](http://minecraft.gamepedia.com/Formatting_codes} in Minecraft as it starts and ends colors in the right places. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
+
+### Arguments
+Many of the messages will have arguments passed to them. A message can use that argument like so:
+    The value of 'value' is: {value}
+"{value}" will then be replaced with whatever "value" was. You can embed arguments into colors as well
+    The value of 'value' is {aqua|{value}}
+Some arguments (see below) take sub arguments which can be specified with the '|' symbol:
+    The game has {game|players} players
+
+#### Sub argument lookup chart
+ Argument    |   Sub-args
+-------------|------------------------
+   game      | _none_: same as _name_
+             | name: the game's name
+             | players: the amount of players currently joined
+             | minplayers: the minimum amount of players
+             | maxplayers: the maximum amount of players
+             | power: the amount of power a player starts with
+             | bombs: the amount of tnt a player starts with
+             | fare: the game's entry fare
+             | prize: the game's prize
+             | timeout: how long the game runs before timeout
+             | suddendeath: how long the game runs before suddendeath
+  arena      | _none_: same as name
+             | name: the area's name
+             | xsize: the size in the x direction
+             | ysize: the size in the y direction
+             | zsize: the size in the z direction
+  command    | _none_: same as name
+             | name: the name of the command
+             | path: the full path of the command (without leading slash)
+             | usage: the commands usage
+             | description: the commands description
+
+## Message lookup chart
+Below is a list of every message in Bomberman and the info about that message. **All** messages have a "sender" argument which is a reference to the player who is _receiving_ the message (I know, it's kinda backwards) which is not mentioned in the table for brevity’s sake.
+
+**THIS TABLE IS CURRENTLY A WORK IN PROGESS AND IS NOT COMPLETE**
+
  YAML path              | Description                          | Parameters            | Default/English
 ------------------------|--------------------------------------|-----------------------|-----------------------
  format.message         | How to display a simple message      | message               | {green\|[Bomberman]} {message}
