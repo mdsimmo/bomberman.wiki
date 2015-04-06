@@ -2,8 +2,8 @@
 
 Almost all messages and command names in Bomberman are fully customisable to suit whatever language/preferences your sever uses. This page details how to create your own translation.
 
-## The file
-To create a translation, create a new text file in the /plugins/bomerman/ directory. For Bomberman to find the file, the file needs to end in ".lang". Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is an example language file:
+## Set up
+To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is an example language file:
 
     # Specify the backup language (optional)
     language-default: english
@@ -19,7 +19,7 @@ Bomberman uses it's own little syntax for ease of writing messages.
 ### Colors
 Messages can be colored like so:
     {Green|my message is {Blue|multi} color }
-Note that this is much better than the [formatting codes](http://minecraft.gamepedia.com/Formatting_codes} in Minecraft as it starts and ends colors in the right places. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
+Note that this is much better than the [formatting codes](http://minecraft.gamepedia.com/Formatting_codes} in Minecraft as it starts and ends colors in the right places. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
 
 ### Arguments
 Many of the messages will have arguments passed to them. A message can use that argument like so:
@@ -57,7 +57,7 @@ Some arguments (see below) take sub arguments which can be specified with the '|
 ## Message lookup chart
 Below is a list of every message in Bomberman and the info about that message. **All** messages have a "sender" argument which is a reference to the player who is _receiving_ the message (I know, it's kinda backwards) which is not mentioned in the table for brevity’s sake.
 
-**THIS TABLE IS CURRENTLY A WORK IN PROGESS AND IS NOT COMPLETE**
+**THIS TABLE IS CURRENTLY A WORK IN PROGRESS AND IS NOT COMPLETE**
 
  YAML path              | Description                          | Parameters            | Default/English
 ------------------------|--------------------------------------|-----------------------|-----------------------
@@ -127,7 +127,7 @@ Below is a list of every message in Bomberman and the info about that message. *
  timeout.start.all                 | as above                                         | game         | _empty_
  score.display                     | How to display the a player's score              | game, player | {player}: {player\|lives} lives, {player\|kills} kills and {player\|deaths} deaths
  score.anounce                     | Title to give to the scores anoucement           | game         | The winners are:
- score.see-score                   | Message to tell players they can view the scores | game         | Type {AQUA\|\bm game scores {game}} to see scores
+ score.see-score                   | Message to tell players they can view the scores | game         | Type {AQUA\|/bm game scores {game}} to see scores
  command.deny-permission           | Permission to use command denied                 | command      | {RED\|You do not have permission to use /{command\|path}!}
  command.incorrect-usage           | Usage was wrong                                  | command, attempt (a string of only the arguments they typed) | {RED\|Incorrect usage: {command\|usage}}
  command.unknown-command           | Unknown sub command                              | command, attempt | {RED\|Unknown command: {attempt}}
