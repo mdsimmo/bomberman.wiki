@@ -18,7 +18,9 @@ Bomberman uses it's own little syntax for ease of writing messages.
 
 ### Colors
 Messages can be colored like so:
+
     {Green|my message is {Blue|multi} color }
+
 Note that this is much better than the [formatting codes](http://minecraft.gamepedia.com/Formatting_codes) in Minecraft as it starts and ends colors in the right places. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
 
 ### Arguments
