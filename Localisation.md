@@ -60,6 +60,14 @@ Some arguments (see below) take sub arguments which can be specified with the '|
              | path: the full path of the command (without leading slash)
              | usage: the commands usage
              | description: the commands description
+ player      | _none_: same as _name_
+             | name: the player's name
+             | lives: the player's current lives left (if in a game)
+             | bombs: the player's current bombs (if in a game)
+             | power: the player's current power (if in a game)
+             | kills: the amount of kills the player caused in the last/current game
+             | hits: the amount of times the player hit other players in the last/current game
+             | damage: the amount of times the player was hit in the last/current game
 
 ## Message lookup chart
 Below is a list of every message in Bomberman and the info about that message. **All** messages have a "sender" argument which is a reference to the player who is _receiving_ the message (I know, it's kinda backwards) which is not mentioned in the table for brevity’s sake.
