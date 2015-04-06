@@ -23,10 +23,15 @@ Note that this is much better than the [formatting codes](http://minecraft.gamep
 
 ### Arguments
 Many of the messages will have arguments passed to them. A message can use that argument like so:
+
     The value of 'value' is: {value}
+
 "{value}" will then be replaced with whatever "value" was. You can embed arguments into colors as well
+
     The value of 'value' is {aqua|{value}}
+
 Some arguments (see below) take sub arguments which can be specified with the '|' symbol:
+
     The game has {game|players} players
 
 #### Sub argument lookup chart
