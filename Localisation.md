@@ -37,6 +37,9 @@ Some arguments (see below) take sub arguments which can be specified with the '|
     The game has {game|players} players
 
 #### Sub argument lookup chart
+
+**Note: Some of these are not yet implemented**
+
  Argument    |   Sub-args
 -------------|------------------------
    game      | _none_: same as _name_
@@ -52,9 +55,7 @@ Some arguments (see below) take sub arguments which can be specified with the '|
              | suddendeath: how long the game runs before suddendeath
   arena      | _none_: same as name
              | name: the area's name
-             | xsize: the size in the x direction
-             | ysize: the size in the y direction
-             | zsize: the size in the z direction
+             | <x|y|z>size: the size in the x,y and z directions
   command    | _none_: same as name
              | name: the name of the command
              | path: the full path of the command (without leading slash)
@@ -68,6 +69,12 @@ Some arguments (see below) take sub arguments which can be specified with the '|
              | kills: the amount of kills the player caused in the last/current game
              | hits: the amount of times the player hit other players in the last/current game
              | damage: the amount of times the player was hit in the last/current game
+ item        | _none_: a basic description of the item
+             | material: The items material type
+             | amount: item stacks quantity
+ block       | _none_: same as material
+             | material: the block's material
+             | x,y,z: the block's x,y and z co-ordinates
 
 ## Message lookup chart
 Below is a list of every message in Bomberman and the info about that message. **All** messages have a "sender" argument which is a reference to the player who is _receiving_ the message (I know, it's kinda backwards) which is not mentioned in the table for brevity’s sake.
