@@ -44,6 +44,7 @@ Some arguments (see below) take sub arguments which can be specified with the '|
 -------------|------------------------
    game      | _none_: same as _name_
              | name: the game's name
+             | arena: the game's arena
              | players: the amount of players currently joined
              | minplayers: the minimum amount of players
              | maxplayers: the maximum amount of players
@@ -53,6 +54,7 @@ Some arguments (see below) take sub arguments which can be specified with the '|
              | prize: the game's prize
              | timeout: how long the game runs before timeout
              | suddendeath: how long the game runs before suddendeath
+             | x,y,z: the x.y.z location of the game
   arena      | _none_: same as name
              | name: the area's name
              | <x|y|z>size: the size in the x,y and z directions
@@ -156,3 +158,413 @@ Below is a list of every message in Bomberman and the info about that message. *
  command.must-be-player            | The sender must be a player                      | command          | You must be a player
  command.invalid-number            | The number typed is not a number                 | command, number  | {number} is not a valid number
  command.invalid-player            | The player is not online                         | command, player  | Cannot find {player}
+
+
+## Default/english lang file
+
+<pre>
+format:
+  message: '{green|[Bomberman]} {message}'
+  heading: '{yellow|--------} {type}: {title} {yellow|---------------}'
+  map: '{gold|{title}:} {value}'
+  list: ' {gold|*} {value}'
+word:
+  game: Game
+  arena: Arena
+  help: Help
+  list: List
+  info: Info
+  description: Description
+  usage: Usage
+  extra: Extra
+  commands: Commands
+  example: Example
+  'true': 'true'
+  'false': 'false'
+join:
+  specify-game: You must specify a game to join
+  game-full: Game {game} is full
+  poor-man: You need {game|fare} to join {game}
+  player-joined: '{player} joined game {game}'
+player:
+  busy: You're already doing something in game {game}
+editmode:
+  builddenied: Cannot build outside while in editmode
+  destroydenied: Cannot destroy blocks outside while in editmode
+game-play:
+  teleport-denied: '{RED|Cannot teleport while part of a game}'
+  hit-opponent: You hit {defender}
+  hit-suicide: You hit yourself
+  hit-by: You were hit by {attacker}
+  kill-opponent: '{YELLOW|You killed {defender}}'
+  kill-suicide: '{RED|You killed yourself!}'
+  killed-by: '{RED|Killed by {attacker}}'
+  player-killed:
+    players: '{player} is out!'
+    observers: '{yellow|{player} died in game {game}!}'
+    all: ''
+  player-left:
+    players: '{player} left'
+    observers: '{player} left game {game}!'
+    all: ''
+  no-regen: No regen in sudden death!
+  starting:
+    players: Game {game} is starting soon
+    observers: Game {game} is starting soon. Type {aqua|/bm game join {game}} to play!
+    all: Game {game} is starting soon. Type {aqua|/bm game join {game}} to play!
+  count:
+    players: Game starting in {time} seconds...
+    observers: Game starting in {time} seconds...
+    all: ''
+  started:
+    players: '{YELLOW|Game started!}'
+    observers: Game {game} started!
+    all: Game {game} started!
+  stopped-count:
+    players: Not enough players remaining. The countdown timer has been stopped
+    observers: ''
+    all: ''
+  game-over:
+    players: '{YELLOW|The game is over!}'
+    observers: Game {game} is over!
+    all: ''
+suddendeath:
+  count:
+    players: Sudden death in {time} seconds...
+    observers: ''
+    all: ''
+  start:
+    players: '{RED|Sudden death started!}'
+    observers: Sudden death started in {game}
+    all: ''
+timeout:
+  count:
+    players: Time out in {time} seconds...
+    observers: ''
+    all: ''
+  start:
+    players: Game timed out!
+    observers: Game {game} timed out!
+    all: ''
+score:
+  display: ' {player}: {stats|kills} kills, {stats|deaths} deaths'
+  anounce: 'The winners are:'
+  see-score: ''
+scores:
+  winners: ' {gold|{place}:} {player}'
+command:
+  deny-permission: '{RED|You do not have permission to use /{command}!}'
+  incorrect-usage: '{RED|Incorrect usage: {command|usage}}'
+  unknown-command: '{RED|Unknown command: {attempt}}'
+  must-be-player: You must be a player
+  invalid-number: '{number} is not a valid number'
+  invalid-player: Cannot find {player}
+  invalid-matierial: Unknown material {material}
+  invalid-arena: Arena {arena} does not exist
+  invalid-game: Game {game} not found
+  bomberman:
+    description: Main command for Bomberman
+  help:
+    name: help
+    descripion: Help for the selected command
+    usage: /{command|path} <command>
+    example: /{command|path} game set fare
+    extra: Shortcut is to put '?' after a command
+  arena:
+    name: arena
+    description: Arena management commands
+  arenalist:
+    name: list
+    description: List available arena types
+    usage: /{command|path}
+    example: ''
+    extra: ''
+    no-arena: No arenas
+  arenacreate:
+    name: create
+    description: Create a new arena type for games to use
+    usage: /{command|path} <arena>
+    example: /{command|path} redPuddingArena
+    extra: Look at the arena when using. Natural blocks are ignored when detecting structures
+    started: Arena {arena} is being created... (it may take a while)
+    notarget: You must look at a block
+    too-big: Max build size exceeded! {maxstructuresize} blocks maximum. Creation cancelled
+    very-small: Structure is only a single block! Were you looking at a natural block?
+  areacreate:
+    success: Arena {arena} created
+  arenadelete:
+    name: delete
+    description: Deletes an arena permanently
+    usage: /{command|path} <arena>
+    example: ''
+    extra: Only works if arena is not used by a game
+    success: Arena {arena} successfully deleted
+    arena-used: Cannot delete arena {arena} since it is being used by game {game}
+    error: Error deleting file {file}
+  arenaedit:
+    name: edit
+    description: Edit a game's arena
+    usage: /{command|path} <game> <save|discard|ignore> (leave blank to start edit mode)
+    example: ''
+    extra: Editting a game's arena effects {RED|all} games using the same arena
+    save: save
+    discard: discard
+    ignore: ignore
+    started: Editting arena {arena} through game {game}
+    already-started: You're already editting {game}
+    cant-start: Couldn't start edit mode in game {game}
+    changes-saved: Changes saved
+    prompt-start: Edit mode needs to be started first
+    changes-removed: Changes removed
+    changes-ignored: Edit mode quit
+  force:
+    name: force
+    description: Force actions on a game
+  reset:
+    name: reset
+    description: Forcibly reset a game to its starting point
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+    success: Game {game} reset
+    success-players: Game {game} resetting
+  start:
+    name: start
+    description: Forcibly start a game
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+    already-started: Game {game} already started
+    success: Game {game} starting...
+    more-players: There needs to be {game|minplayers} players
+  stop:
+    name: stop
+    description: Forcibly stop a game
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+    not-started: Game {game} hasn't started
+    success: Game {game} stopped
+  setarena:
+    name: arena
+    description: Change a game's arena
+    usage: /{command|path} <game> <arena>
+    example: ''
+    extra: ''
+    game-in-progress: Game {game} in progress. Cannot change arena
+    success: Game {game} arena's changed
+  autostart:
+    name: autostart
+    description: Set if the game should autostart
+    usage: /{game} <game> <true|false>
+    example: ''
+    extra: ''
+    enabled: Autostart enabled in game {game}
+    disabled: Autostart disabled in game {game}
+  start-delay:
+    name: autostartdelay
+    description: Change the delay on a game's automated start
+    usage: /{command|path} <game> <seconds>
+    example: ''
+    extra: ''
+    set: Autostart delay set to {game|autostart} seconds
+  bombs:
+    name: bombs
+    description: Sets players' initial bombs
+    usage: /{command|path} <game> <number>
+    example: ''
+    extra: ''
+    set: Bombs set to {game|bombs}
+  fare:
+    name: fare
+    description: Change a game's fare
+    usage: /{command|path} <game> <material|none> [amount]
+    example: ''
+    extra: matirial must be the name in bukkit's code
+    none: none
+    removed: Fare removed
+    set: Fare set to {game|fare}
+  handicap:
+    name: handicap
+    description: Gives a hanicap/advantage to a player
+    usage: /{command|path} <game> <player> <level>
+    example: ''
+    extra: Negitive levels give an advantage
+    handicapped: '{player} handicap set to {player|handicap}'
+    removed: Handicap removed from {player}
+    advantage: '{player} advantaged at {player|handicap}'
+  lives:
+    name: lives
+    description: Sets players' initial lives
+    usage: /{command|path} <game> <number>
+    example: ''
+    extra: ''
+    set: Lives set to {game|lives}
+  minplayers:
+    name: minplayers
+    description: Sets the min players before game can start
+    usage: /{command|path} <game> <number>
+    example: ''
+    extra: ''
+    set: Min players set to {game|minplayers}
+  power:
+    name: power
+    description: Sets players' initial power
+    usage: /{command|path} <game> <number>
+    example: ''
+    extra: ''
+    set: Power set to {game|power}
+  prize:
+    name: prize
+    description: Change a game's prize
+    usage: /{command|path} <game> <material|pot|none> [amount]
+    example: ''
+    extra: ''
+    pot: pot
+    none: none
+    set: Prize set to {game|prize}
+    removed: Prize removed
+    pot-set: Pot set
+  set:
+    name: set
+    description: Change a game's settings
+  suddendeath:
+    name: suddendeath
+    description: Sets when sudden death should happen
+    usage: /{command|path} <game> <seconds>
+    example: ''
+    extra: ''
+    'off': 'off'
+    removed: Sudden death removed from {game}
+    set: Sudden death set to {game|suddendeath} seconds
+  timeout:
+    name: timeout
+    description: Sets a maximum game time
+    usage: /{command|path} <game> <seconds>
+    example: ''
+    extra: ''
+    'off': 'off'
+    removed: Time out removed for game {game}
+    set: Time out set to {game|timeout} seconds
+  convert:
+    name: convert
+    description: Converts the structure under the cursor into a Bomberman game
+    usage: /{command|path} <game>
+    example: ''
+    extra: Natural blocks are ignored when detecting structures
+    game-exists: Game {game} already exists
+    success: Game {game} created
+  create:
+    name: create
+    description: Builds a Bomberman game
+    usage: /{command|path} <game> [arena]
+    example: ''
+    extra: ''
+    game-exists: Game {game} already exists
+    success: Game {game} created
+    default-missing: The default arena {arena} is missing!
+  destroy:
+    name: destroy
+    description: Destroy a game and revert the land to its previous state
+    usage: /{command|path} <game>
+    example: /
+    extra: 'See also: {aqua|/bm game forget <game>}'
+    success: Game {game} destroyed
+  forget:
+    name: forget
+    description: Forgets about a game but does not destroy/reset the arena
+    usage: /{command|path} <game>
+    example: ''
+    extra: 'See also: {aqua|/bm game destroy <game>}'
+    success: Game {game} forgotten
+  game:
+    name: game
+    description: All commands related to game configuation
+  gamelist:
+    name: list
+    description: Shows all existing games
+    usage: /{command|path}
+    example: ''
+    extra: ''
+    no-games: No games
+    playing: Playing
+    waiting: Waiting
+    game-format: ''
+  ignore:
+    name: ignore
+    description: Ignore all further messages from a game
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+    success: Game {game} ignored
+    not-watched: You where not observing {game}
+  info:
+    name: info
+    description: Show information about a game
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+    status: Status
+    in-progress: In progress
+    waiting: Waiting
+    players: Players
+    min-players: Min players
+    max-players: Max players
+    initial-bombs: Init bombs
+    initial-lives: Init lives
+    initial-power: Init power
+    fare: Entry fee
+    no-fare: No fee
+    prize: Prize
+    no-prize: No prize
+    pot-at: Pot at {game|prize}
+    suddendeath: Sudden death
+    sd-off: 'Off'
+    sd-time: '{game|suddendeath} seconds'
+    timeout: Timeout
+  join:
+    name: join
+    description: Join a game
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+    game-started: Game has already started
+  leave:
+    name: leave
+    description: Leave the game
+    usage: /{command|path}
+    example: ''
+    extra: ''
+    not-joined: You're not part of a game
+  protect:
+    name: protect
+    description: Protects the arena from griefing
+    usage: /{command|path} <game> [protection-type] <on|off>
+    example: ''
+    extra: ''
+    not-joined: You're not part of a game
+    failed: Couldn't remove you
+    enabled: enabled
+    placing: placing
+    pvp: pvp
+    destroying: destroy
+    damage: damage
+    fire: fire
+    explosion: explosion
+    'on': Game {game} enabled {protection} protection
+    'off': Game {game} removed {protection} protection
+  scores:
+    name: scores
+    description: Displays the games scores
+    usage: /{command|path} <game>
+    example: ''
+    extra: ''
+  language:
+    name: language
+    description: Sets what language to use
+    usage: /{command|path} <lang>
+    example: ''
+    extra: ''
+    invalid: Unknown language {lang}
+    success: Language set to {lang}
+</pre>
