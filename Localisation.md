@@ -36,6 +36,10 @@ Some arguments (see below) take sub arguments which can be specified with the '|
 
     The game has {game|players} players
 
+You can also chain arguments together if the returned value takes further arguments
+
+   The game is {game|arena|ysize} blocks tall
+
 #### Sub argument lookup chart
 
 **Note: Some of these are not yet implemented**
@@ -57,7 +61,7 @@ Some arguments (see below) take sub arguments which can be specified with the '|
              | x,y,z: the x.y.z location of the game
   arena      | _none_: same as name
              | name: the area's name
-             | <x|y|z>size: the size in the x,y and z directions
+             | (x,y,z)size: the size in the x,y and z directions
   command    | _none_: same as name
              | name: the name of the command
              | path: the full path of the command (without leading slash)
