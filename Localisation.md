@@ -1,6 +1,6 @@
-**This functionality is for the next (unreleased) release**
-
 Almost all messages and command names in Bomberman are fully customisable to suit whatever language/preferences your sever uses. This page details how to create your own translation.
+
+**Note: Localisation is only possible in v0.1.0 and up**
 
 ## Set up
 To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is an example language file:
@@ -23,6 +23,20 @@ Messages can be colored like so:
 
 Note that this is much better than the [formatting codes](http://minecraft.gamepedia.com/Formatting_codes) in Minecraft as it starts and ends colors in the right places. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
 
+### Equations
+Equations are easy to implement. The syntax is as follows:
+
+    {=|equation}
+
+The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic functions/operations.
+
+### Switch clause
+Sometimes, a value needs to be selected based on a value, the switch function comes in handy for this
+
+    {switch|value|test1|result1|...|testn|resultn|default}
+
+TODO: more documentation needed here...
+
 ### Arguments
 Many of the messages will have arguments passed to them. A message can use that argument like so:
 
@@ -40,9 +54,15 @@ You can also chain arguments together if the returned value takes further argume
 
    The game is {game|arena|ysize} blocks tall
 
+Furthermore: arguments can be used in equations
+
+   The volume of {arena} is {Green|{=|{arena|xsize}*{arena|ysize}*{arena|zsize}} blocks}
+
+Note: only arguments that return a number are allowed in equations
+
 #### Sub argument lookup chart
 
-**Note: Some of these are not yet implemented**
+**Note: Some of these are not yet implemented. Do not trust it!**
 
  Argument    |   Sub-args
 -------------|------------------------
