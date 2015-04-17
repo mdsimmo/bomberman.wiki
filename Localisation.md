@@ -39,11 +39,23 @@ Equations are easy to implement. The syntax is as follows:
 The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic operations/functions.
 
 ### Switch clause
-Sometimes, a value needs to be selected based on a value, the switch function comes in handy for this
+The switch statement can be used similar to a large if statement. It's syntax is:
 
     {switch|value|test1|result1|...|testn|resultn|default}
 
-TODO: more documentation needed here...
+This is much the same as the pseudo code:
+    if value == test1:
+      return result1
+    ...
+    else if testn == value
+      return resultn
+
+The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1" (but I will change it to do so in a future update). Also, **switch statements must have a default argument**.
+
+Sometimes, multiple values should have the same result. This can be done by adding a comma between the test values. eg:
+
+   {switch|1|0|zero|1,2|I will get chosen|default}
+
 
 ### Arguments
 Many of the messages will have arguments passed to them. A message can use that argument like so:
