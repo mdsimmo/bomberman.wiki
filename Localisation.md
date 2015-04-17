@@ -2,16 +2,24 @@ Almost all messages and command names in Bomberman are fully customisable to sui
 
 **Note: Localisation is only possible in v0.1.0 and up**
 
-## Set up
-To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is an example language file:
+## File structure
+To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". The language's name will be whatever precedes ".lang". For instance, "french.lang" will be called "french". 
 
-    # Specify the backup language (optional)
-    language-default: english
-    format:
-      message: {message}
-      heading: ====== {title} ======
-    word:
-      commands: Sub commands
+Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is a segment of a French translation:
+
+    player:
+        busy: Vous êtes déjà faire quelque chose dans le jeu {game}
+    editmode:
+        builddenied: Vous ne pouvez pas construire à l'extérieur en mode édition
+    destroydenied: Vous ne pouvez pas détruire les blocs extérieurs en mode d'édition
+    game-play:
+        teleport-denied: '{RED|Vous ne pouvez pas téléporter tout partie d''un jeu}'
+
+If you don't want to translate the entire language file, you can specify the language that should be used when ever an entry is missing. To do this, add "language-default" to the file. You can even chain several languages together if you want to; but beware of circular loops: never state the backup language to be itself! 
+
+"English" is the language that is built into bomberman code. If you wish to override some of the messages, you can create an "english.lang" file and override the built-in messages. Note: If you do this, do NOT put "english" as the backup language as it would cause a circular loop. Just delete the line.
+
+You can specify the language that player's will see by default by adding "language-default" in the config file.
 
 ## Message syntax
 Bomberman uses it's own little syntax for ease of writing messages.
@@ -28,7 +36,7 @@ Equations are easy to implement. The syntax is as follows:
 
     {=|equation}
 
-The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic functions/operations.
+The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic operations/functions.
 
 ### Switch clause
 Sometimes, a value needs to be selected based on a value, the switch function comes in handy for this
@@ -42,9 +50,7 @@ Many of the messages will have arguments passed to them. A message can use that 
 
     The value of 'value' is: {value}
 
-"{value}" will then be replaced with whatever "value" was. You can embed arguments into colors as well
-
-    The value of 'value' is {aqua|{value}}
+"{value}" will then be replaced with whatever "value" was. 
 
 Some arguments (see below) take sub arguments which can be specified with the '|' symbol:
 
@@ -54,11 +60,11 @@ You can also chain arguments together if the returned value takes further argume
 
    The game is {game|arena|ysize} blocks tall
 
-Furthermore: arguments can be used in equations
+Furthermore: arguments can be used in equations and colors:
 
    The volume of {arena} is {Green|{=|{arena|xsize}*{arena|ysize}*{arena|zsize}} blocks}
 
-Note: only arguments that return a number are allowed in equations
+Note: only arguments that return a number are allowed in equations.
 
 #### Sub argument lookup chart
 
