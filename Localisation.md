@@ -122,7 +122,7 @@ Note: only arguments that return a number are allowed in equations.
 
 Note: The comments are a work in progress. I'll get around to finishing them soon...
 
-<pre>
+```YAML
 format:
   # How a basic message looks
   # {message}: the message being sent
@@ -615,4 +615,4 @@ command:
       prompt-click: Right click on the block to remove commands from
       success: Commands removed
       no-commands: No commands found on this block
-</pre>
+```
