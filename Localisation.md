@@ -354,8 +354,8 @@ command:
     ignore: ignore
     started: Editting arena {arena} through game {game}
     already-started: You're already editting {game}
-    cant-start: Couldn't start edit mode in game {game}
     changes-saved: Changes saved
+    specify-game: You must specify a game
     prompt-start: Edit mode needs to be started first
     changes-removed: Changes removed
     changes-ignored: Edit mode quit
@@ -368,8 +368,8 @@ command:
     usage: /{command|path} <game>
     example: ''
     extra: ''
-    success: Game {game} reset
-    success-players: Game {game} resetting
+    started: Game {game} resetting
+    finished: Game {game} reset
   start:
     name: start
     description: Forcibly start a game
@@ -394,7 +394,8 @@ command:
     example: ''
     extra: ''
     game-in-progress: Game {game} in progress. Cannot change arena
-    success: Game {game} arena's changed
+    started: '{game}''s arena is switching from {arena1} to {arena2} '
+    success: '{game}''s arena changed'
   autostart:
     name: autostart
     description: Set if the game should autostart
@@ -423,18 +424,17 @@ command:
     usage: /{command|path} <game> <material|none> [amount]
     example: ''
     extra: matirial must be the name in bukkit's code
+    set: '{switch|{game|fare|amount}|0|Fare removed|Fare set to {game|fare}}'
     none: none
-    removed: Fare removed
-    set: Fare set to {game|fare}
   handicap:
     name: handicap
     description: Gives a hanicap/advantage to a player
     usage: /{command|path} <game> <player> <level>
     example: ''
     extra: Negitive levels give an advantage
-    handicapped: '{player} handicap set to {player|handicap}'
-    removed: Handicap removed from {player}
-    advantage: '{player} advantaged at {player|handicap}'
+    set: '{switch|{=|sign({player|handicap})}|0|Handicap removed from {player}|-1|{player}''s
+      avantage set to level {=|abs({player|handicap})}|{player}''s handicap set to
+      level {player|handicap}}'
   lives:
     name: lives
     description: Sets players' initial lives
@@ -464,9 +464,8 @@ command:
     extra: ''
     pot: pot
     none: none
-    set: Prize set to {game|prize}
-    removed: Prize removed
-    pot-set: Pot set
+    set: '{switch|{game|haspot}|true|Prize set to a pot|{switch|{game|prize|amount}|0|Prize
+      removed|prize set to {game|prize}}}'
   set:
     name: set
     description: Change a game's settings
@@ -503,13 +502,14 @@ command:
     example: ''
     extra: ''
     game-exists: Game {game} already exists
+    started: Creation started...
     success: Game {game} created
     default-missing: The default arena {arena} is missing!
   destroy:
     name: destroy
     description: Destroy a game and revert the land to its previous state
     usage: /{command|path} <game>
-    example: /
+    example: ''
     extra: 'See also: {aqua|/bm game forget <game>}'
     success: Game {game} destroyed
   forget:
@@ -547,23 +547,30 @@ command:
     example: ''
     extra: ''
     status: Status
-    in-progress: In progress
-    waiting: Waiting
+    in-progress: '{switch|{game|playing}|true|In progress|Waiting}'
     players: Players
+    players-result: '{game|players}'
     min-players: Min players
+    min-players-result: '{game|minplayers}'
     max-players: Max players
+    max-players-result: '{game|maxplayers}'
     initial-bombs: Init bombs
+    initial-bombs-result: '{game|bombs}'
     initial-lives: Init lives
+    initial-lives-result: '{game|lives}'
     initial-power: Init power
-    fare: Entry fee
-    no-fare: No fee
+    initial-power-result: '{game|power}'
+    fare-result: '{switch|{game|fare|amount}|0|no fee|{game|fare}}'
     prize: Prize
-    no-prize: No prize
-    pot-at: Pot at {game|prize}
+    prize-result: '{switch|{game|prize|amount}|0|No prize|{game|prize}}'
+    has-pot: Has pot
+    has-pot-result: '{game|haspot}'
     suddendeath: Sudden death
-    sd-off: 'Off'
-    sd-time: '{game|suddendeath} seconds'
+    suddendeath-result: '{switch|{game|suddendeath}|0,-1|Off|{game|suddendeath} seconds}'
     timeout: Timeout
+    timeout-result: '{switch|{game|timeout}|0,-1|Off|{game|timeout} seconds}'
+    arena: Arena
+    arena-result: '{game|arena}'
   join:
     name: join
     description: Join a game
@@ -609,4 +616,26 @@ command:
     extra: ''
     invalid: Unknown language {lang}
     success: Language set to {lang}
+  signs:
+    cant_break: Command blocks cannot be broken. Use {aqua|/bm sign remove}
+    sign:
+      name: sign
+      description: Configures sign behaviour
+    add:
+      name: add
+      description: Adds a command to a sign
+      usage: /{command|path} <command>
+      example: ''
+      extra: ''
+      prompt-click: Right click on the block to add the command to
+      added: Command added
+    remove:
+      name: remove
+      description: Removes all commands from a sign
+      usage: /{command|path}
+      example: ''
+      extra: ''
+      prompt-click: Right click on the block to remove commands from
+      success: Commands removed
+      no-commands: No commands found on this block
 </pre>
