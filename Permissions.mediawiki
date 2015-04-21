@@ -29,3 +29,8 @@ Bomberman has several permissions that players can have. For exact commands that
 * Permission: <code>bomberman.void-protection</code>
 * Description: player is not effected by the anti-grief protections put on a game
 * Default: ops
+
+=== Sign maker ====
+* Permission: <code>sign-maker</code>
+* Description: Player is able to add/remove commands on blocks
+* Default: ops
