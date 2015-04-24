@@ -74,7 +74,7 @@ You can also chain arguments together if the returned value takes further argume
 
 Furthermore: arguments can be used in equations and colors:
 
-   The volume of {arena} is {Green|{=|{arena|xsize}*{arena|ysize}*{arena|zsize}} blocks}
+   The volume of {arena} is {Green|{=|{arena|xsize}\*{arena|ysize}\*{arena|zsize}} blocks}
 
 Note: only arguments that return a number are allowed in equations.
 
@@ -93,10 +93,11 @@ Note: only arguments that return a number are allowed in equations.
              | lives: the amount of lives a player starts with
              | fare: the game's entry fare
              | prize: the game's prize
-             | haspot: 'true' if the prize is a pot
+             | haspot: 'true' if the prize is a pot. 'false' otherwise
              | timeout: how long the game runs before timeout
              | suddendeath: how long the game runs before suddendeath
              | x,y,z: the x.y.z location of the game
+             | state: the state the game is in. One of: "playing", "waiting", "starting", "ending".
   arena      | _none_: same as name
              | name: the area's name
              | (x,y,z)size: the size in the x,y and z directions
