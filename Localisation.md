@@ -230,7 +230,7 @@ game-play:
   # {time}: the time till the game begins
   count:
     players: Game starting in {time} seconds...
-    observers: Game starting in {time} seconds...
+    observers: Game {game} starting in {time} seconds...
     all: ''
   # Sent when the game starts
   started:
@@ -247,78 +247,136 @@ game-play:
     players: '{YELLOW|The game is over!}'
     observers: Game {game} is over!
     all: ''
+# Messages related to events concerning sudden death
+# All these commands have a {game} argument that has been omitted
 suddendeath:
+  # Count down fro when sudden death is about to occur
+  # {time}: time till sudden death in seconds 
   count:
     players: Sudden death in {time} seconds...
     observers: ''
     all: ''
+  # Sudden death has just started
   start:
     players: '{RED|Sudden death started!}'
     observers: Sudden death started in {game}
     all: ''
+# Messages related to timeout
+# All these commands have a {game} argument
 timeout:
+  # Countdown for when game is about to end
+  # {time}: time till the game ends
   count:
     players: Time out in {time} seconds...
     observers: ''
     all: ''
+  # Timeout has just started
   start:
     players: Game timed out!
     observers: Game {game} timed out!
     all: ''
+# See 'scores.announce'. This is only used in v0.1.0
 score:
-  display: ' {player}: {stats|kills} kills, {stats|deaths} deaths'
   anounce: 'The winners are:'
-  see-score: ''
+# Display of scores when a game ends
 scores:
-  winners: ' {gold|{place}:} {player}'
+  # A message that precedes 'scores.winners'
+  # {game}: the game
+  announce: The winners of {game} are:
+  # How to show the list of winners. This will be shown to all game's observers
+  # The first 8 winners will have this line displayed for them
+  # {game}: the game
+  # {player}: the winner
+  # {place}: the players position (as a number)
+  winners: ' {gold|{switch|{place}|1|1st|2|2nd|3|3rd|{place}th}:} {player}'
+# All messages that can be displayed when executing a command. All these messages will only be
+# shown to the player who ran the command. 
+# All the messages have a {command} argument
 command:
+  # Shown when a player tries to run a command they do not have permission to use
   deny-permission: '{RED|You do not have permission to use /{command}!}'
+  # Shown when the player uses a command incorrectly
+  # {attempt}: the string that the player typed
   incorrect-usage: '{RED|Incorrect usage: {command|usage}}'
+  # Shown when a player types a command that does not exist
+  # {attempt}: the string that the player typed
   unknown-command: '{RED|Unknown command: {attempt}}'
+  # Shown to the console when it tries to run a command that needs to be done as a player 
   must-be-player: You must be a player
+  # Shown when a command needs a number but they typed something else
+  # {number}: the string of what they typed (this will _not_ be a number)
   invalid-number: '{number} is not a valid number'
+  # Shown when a command asks for a player but the player does not exist
+  # {player}: the player that was typed (is not a valid player)
   invalid-player: Cannot find {player}
+  # Shown when a command asks for a material type but receives something else
+  # {material}: the string of the material that the player typed
   invalid-matierial: Unknown material {material}
+  # Shown when an invalid arena name is passed to a command
+  # {arena}: the arena that was typed ( not a valid arena )
   invalid-arena: Arena {arena} does not exist
+  # Shown when an invalid game is passed to a command
+  # {game}: the game that was typed (not a valid game)
   invalid-game: Game {game} not found
+  # The base command details
   bomberman:
     description: Main command for Bomberman
-  help:
-    name: help
-    descripion: Help for the selected command
-    usage: /{command|path} <command>
-    example: /{command|path} game set fare
-    extra: Shortcut is to put '?' after a command
+  # details for '/bm arena'
   arena:
     name: arena
     description: Arena management commands
+  # details for '/bm arena list'
   arenalist:
     name: list
     description: List available arena types
     usage: /{command|path}
     example: ''
     extra: ''
+    # Shown when there are no arena's
     no-arena: No arenas
+  # details for '/bm arena create'
   arenacreate:
     name: create
     description: Create a new arena type for games to use
     usage: /{command|path} <arena>
     example: /{command|path} redPuddingArena
     extra: Look at the arena when using. Natural blocks are ignored when detecting structures
+    # Shown when the arena detection algorithm starts
+    # {arena}: the name of the arena that will be created (not a valid arena) 
     started: Arena {arena} is being created... (it may take a while)
+    # Shown when the player was not looking at any block
+    # {arena}: the name of the arena attempted to be constructed (not a valid arena)
     notarget: You must look at a block
+    # Shown when the arena exceeds the max build size
+    # {maxstructuresize}: the maximum amount of blocks that can be in an arena
+    # {arena}: the name of the arena attempted to be constructed (not a valid arena)
     too-big: Max build size exceeded! {maxstructuresize} blocks maximum. Creation cancelled
+    # Shown when the arena is only one block
+    # {arena}: the arena created
     very-small: Structure is only a single block! Were you looking at a natural block?
-  areacreate:
+    # Shown when the arena being created tries to override an arena that is in use by a game
+    # {game}: a game that is using the arena's name
+    # {arena}: the arena that the game used
+    in-use: Cannot change an arena that is being used by a game
+    # The arena has finished being created
+    # {arena} the created arena
     success: Arena {arena} created
+  # Messages relating to '/bm arena delete'
   arenadelete:
     name: delete
     description: Deletes an arena permanently
     usage: /{command|path} <arena>
     example: ''
     extra: Only works if arena is not used by a game
+    # The arena has been deleted
+    # {arena}: the deleted arena (it _is_ a valid arena )
     success: Arena {arena} successfully deleted
+    # The arena cannot be deleted because it is being used
+    # {arena}: the arena attempted to be deleted
+    # {game}: the game using the arena
     arena-used: Cannot delete arena {arena} since it is being used by game {game}
+    # There was some error deleting the arena's file. Who knows what happened.
+    # {arena}: the games arena
     error: Error deleting file {file}
   arenaedit:
     name: edit
@@ -426,6 +484,7 @@ command:
     example: ''
     extra: ''
     set: Min players set to {game|minplayers}
+    more-than-zero: Min players cannot be less than one
   power:
     name: power
     description: Sets players' initial power
@@ -506,9 +565,8 @@ command:
     example: ''
     extra: ''
     no-games: No games
-    playing: Playing
-    waiting: Waiting
-    game-format: ''
+    key: '{game}'
+    value: '{game|status}'
   ignore:
     name: ignore
     description: Ignore all further messages from a game
@@ -524,7 +582,7 @@ command:
     example: ''
     extra: ''
     status: Status
-    in-progress: '{switch|{game|playing}|true|In progress|Waiting}'
+    result: '{switch|{game|state}|waiting|Waiting|playing|In progress|starting|Starting|ending|Ending|unknown}'
     players: Players
     players-result: '{game|players}'
     min-players: Min players
@@ -537,11 +595,10 @@ command:
     initial-lives-result: '{game|lives}'
     initial-power: Init power
     initial-power-result: '{game|power}'
-    fare-result: '{switch|{game|fare|amount}|0|no fee|{game|fare}}'
+    fare-result: '{switch|{game|fare|amount}|0|No fee|{game|fare}}'
     prize: Prize
-    prize-result: '{switch|{game|prize|amount}|0|No prize|{game|prize}}'
-    has-pot: Has pot
-    has-pot-result: '{game|haspot}'
+    prize-result: '{switch|{game|haspot}|true|Pot at {game|prize}|{switch|{game|prize|amount}|0|No
+      prize|{game|prize}}}'
     suddendeath: Sudden death
     suddendeath-result: '{switch|{game|suddendeath}|0,-1|Off|{game|suddendeath} seconds}'
     timeout: Timeout
