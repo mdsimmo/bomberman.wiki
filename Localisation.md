@@ -378,67 +378,123 @@ command:
     arena-used: Cannot delete arena {arena} since it is being used by game {game}
     # There was some error deleting the arena's file. Who knows what happened.
     # {arena}: the games arena
+    # {file}: the game's file name
     error: Error deleting file {file}
+  # Commands related to editing a game's arena
   arenaedit:
     name: edit
     description: Edit a game's arena
     usage: /{command|path} <game> <save|discard|ignore> (leave blank to start edit mode)
     example: ''
-    extra: Editting a game's arena effects {RED|all} games using the same arena
+    extra: Editing a game's arena effects {RED|all} games using the same arena
+    # word to save changes on an arena
     save: save
+    # the word to discard changes ( revert all edits made ) 
     discard: discard
+    # the word to quit edit mode but not to save changes
     ignore: ignore
-    started: Editting arena {arena} through game {game}
-    already-started: You're already editting {game}
+    # Called to say that edit mode has been started
+    # {game}: the game getting edited
+    # {arena}: the arena being edited
+    started: Editing arena {arena} through game {game}
+    # Called to say that edit mode has already be started
+    # {game}: the game trying to re-start edit mode in
+    # {arena}: the arena getting edited
+    already-started: You're already editing {game}
+    # Message to say that edits have been saved
+    # {game}: the game that has been edited
+    # {arena}: the arena that has been edited
     changes-saved: Changes saved
-    specify-game: You must specify a game
+    # Player tried to save/discard changes without being in edit mode
+    # {game}: the game being edited
+    # {arena}: the arena being edited
     prompt-start: Edit mode needs to be started first
+    # Notice to say that all changes have been removed
+    # {game}: the game that was being edited
+    # {arena}: the arena that was being edited
     changes-removed: Changes removed
+    # Notice to say that player has left edit mode with no changes save/discarded
+    # {game}: the game that was being edited
+    # {arena}: the arena that was being edited 
     changes-ignored: Edit mode quit
+  # Messages relating to '/bm game force' 
   force:
     name: force
     description: Force actions on a game
+  # Commands relating to '/bm game force reset'
   reset:
     name: reset
     description: Forcibly reset a game to its starting point
     usage: /{command|path} <game>
     example: ''
     extra: ''
+    # The game's arena rebuild has started
+    # {game}: the game being reset
     started: Game {game} resetting
+    # The game's arena has finished being rebuilt 
+    # {game}: the game 
     finished: Game {game} reset
+  # Commands relating to '/bm game force start'
   start:
     name: start
     description: Forcibly start a game
     usage: /{command|path} <game>
     example: ''
     extra: ''
+    # Message when a player starts an already started arena
+    # {game}: the game attempted to be started
     already-started: Game {game} already started
+    # The game has been started
+    # {game}: the game that has been started
     success: Game {game} starting...
+    # The game cannot be started because there is not enough players
+    # {game}: the game
     more-players: There needs to be {game|minplayers} players
+  # Messages relating to '/bm game force stop'
   stop:
     name: stop
     description: Forcibly stop a game
     usage: /{command|path} <game>
     example: ''
     extra: ''
+    # The game hasn't been started so the game cannot be stopped
+    # {game}: the game
     not-started: Game {game} hasn't started
+    # The game has stopped
+    # {game}: the game
     success: Game {game} stopped
+  # Commands relating to '/bm game set arena'
   setarena:
     name: arena
     description: Change a game's arena
     usage: /{command|path} <game> <arena>
     example: ''
     extra: ''
+    # The arena cannot be changed because the game is being played
+    # {game}: the game
     game-in-progress: Game {game} in progress. Cannot change arena
+    # The arena switch has been started
+    # {game}: the game
+    # {arena1}: the old (current) arena
+    # {arena2}: the new arena 
     started: '{game}''s arena is switching from {arena1} to {arena2} '
+    # The game's arena has finished being switched
+    # {game}: the game
+    # {arena1}: the old arena
+    # {arena2}: the new (current) arena
     success: '{game}''s arena changed'
+  # Commands relating to '/bm game set autostart'
   autostart:
     name: autostart
     description: Set if the game should autostart
     usage: /{game} <game> <true|false>
     example: ''
     extra: ''
+    # autostart has been enabled
+    # {game}: the game
     enabled: Autostart enabled in game {game}
+    # Autostart has been disabled
+    # {game}: the game
     disabled: Autostart disabled in game {game}
   start-delay:
     name: autostartdelay
