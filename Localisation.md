@@ -312,7 +312,7 @@ command:
   invalid-player: Cannot find {player}
   # Shown when a command asks for a material type but receives something else
   # {material}: the string of the material that the player typed
-  invalid-matierial: Unknown material {material}
+  invalid-material: Unknown material {material}
   # Shown when an invalid arena name is passed to a command
   # {arena}: the arena that was typed ( not a valid arena )
   invalid-arena: Arena {arena} does not exist
