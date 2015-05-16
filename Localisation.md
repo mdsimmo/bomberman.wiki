@@ -863,4 +863,10 @@ command:
       # There were no commands on this block
       # {block}: the block there were no commands on
       no-commands: No commands found on this block
+  # Messages relating to '/bm resethealth'.
+  # Note: this command is a hacky quick fix bug and will be removed when the bug is fixed
+  sethealth:
+    name: resethealth
+    description: Resets the players health to the default health forever
+    usage: /{command|path} <player>
 ```
