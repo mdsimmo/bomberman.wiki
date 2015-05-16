@@ -121,8 +121,6 @@ Note: only arguments that return a number are allowed in equations.
 
 ## Default/english lang file
 
-Note: The comments are a work in progress. I'll get around to finishing them soon...
-
 ```YAML
 format:
   # How a basic message looks
