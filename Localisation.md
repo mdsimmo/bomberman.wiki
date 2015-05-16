@@ -312,7 +312,7 @@ scores:
 # All the messages have a {command} argument
 command:
   # Shown when a player tries to run a command they do not have permission to use
-  deny-permission: '{RED|You do not have permission to use /{command}!}'
+  deny-permission: '{RED|You do not have permission to use /{command|path}!}'
   # Shown when the player uses a command incorrectly
   # {attempt}: the string that the player typed
   incorrect-usage: '{RED|Incorrect usage: {command|usage}}'
@@ -830,16 +830,53 @@ command:
   # Messages relating to '/bm language'
   language:
     name: language
+    description: The language commands
+    # An invalid language has been asked for
+    # {lang}: the name of the language that was asked for
+    invalid: Unknown language {lang}
+  # Messages relating to '/bm language set'
+  languageset:
+    name: set
     description: Sets what language to use
     usage: /{command|path} <lang>
     example: ''
     extra: ''
-    # The requested language is not known
-    # {lang}: the language asked for (not a valid language)
-    invalid: Unknown language {lang}
-    # The players language was set
-    # {lang}: the language set
+    # The language was set successfully
+    # {lang}: the language changed to
     success: Language set to {lang}
+  # Messages relating to '/bm language tolua'
+  tolua:
+    name: tolua
+    description: Converts a luguage to a lua file (for uploading to the bukkit repo)
+    usage: /{command|path} <lang> <exportfile>
+    example: ''
+    extra: Exported file will be in 'additive lua dictionary-style table' format
+    # Exporting the language was a success
+    # {file}: the file exported to
+    # {lang}: the language exported
+    success: lua file created
+    # Exporting the language failed
+    # {file}: where the file was attempted to be placed
+    # {lang}: the language being exported
+    failed: Failed to create file {aqua|{file}}. Was the filename legal?
+  # Messages relating to '/bm language fromlua'
+  fromlua:
+    name: fromlua
+    description: Converts a lua file into a yaml file
+    usage: /{command|path} <importfile> <langname>
+    example: ''
+    extra: Lua languages must be in 'lua table additions' format
+    # The language file was imported successfully
+    # {file}: the file imported from'
+    # {lang}: the language created
+    success: language {lang} created
+    # There was no file found
+    # {file}: the file asked for
+    file-not-found: File {file} was not found
+    # The language failed to import
+    # {lang}: the language being imported
+    # {file}: where it was being imported from
+    failed: Failed to import language {lang}
   # Messages relating to command signs
   signs:
     # Shown when a player breaks a sign or a block that a sign is attached to
