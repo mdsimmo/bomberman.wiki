@@ -463,7 +463,7 @@ command:
     # The game has stopped
     # {game}: the game
     success: Game {game} stopped
-  # Commands relating to '/bm game set arena'
+  # Messages relating to '/bm game set arena'
   setarena:
     name: arena
     description: Change a game's arena
@@ -483,7 +483,7 @@ command:
     # {arena1}: the old arena
     # {arena2}: the new (current) arena
     success: '{game}''s arena changed'
-  # Commands relating to '/bm game set autostart'
+  # Messages relating to '/bm game set autostart'
   autostart:
     name: autostart
     description: Set if the game should autostart
@@ -496,237 +496,370 @@ command:
     # Autostart has been disabled
     # {game}: the game
     disabled: Autostart disabled in game {game}
+  # Messages relating to '/bm game set autostartdelay'
   start-delay:
     name: autostartdelay
     description: Change the delay on a game's automated start
     usage: /{command|path} <game> <seconds>
     example: ''
     extra: ''
+    # the game has had its autostart delay set
+    # {game}: the game that has had the autostart set
     set: Autostart delay set to {game|autostart} seconds
+  # Messages relating to '/bm game set bombs'
   bombs:
     name: bombs
     description: Sets players' initial bombs
     usage: /{command|path} <game> <number>
     example: ''
     extra: ''
+    # The bomb amount has been set
+    # {game}: the game
     set: Bombs set to {game|bombs}
+  # Messages relating to '/bm game set fare'
   fare:
     name: fare
     description: Change a game's fare
     usage: /{command|path} <game> <material|none> [amount]
     example: ''
-    extra: matirial must be the name in bukkit's code
+    extra: material must be the name in bukkit's code
+    # the fare has been set (or removed)
+    # {game}: the game
     set: '{switch|{game|fare|amount}|0|Fare removed|Fare set to {game|fare}}'
     none: none
+  # Messages relating to '/bm game set handicap'
   handicap:
     name: handicap
-    description: Gives a hanicap/advantage to a player
+    description: Gives a handicap/advantage to a player
     usage: /{command|path} <game> <player> <level>
     example: ''
-    extra: Negitive levels give an advantage
+    extra: Negative levels give an advantage
+    # The handicap has been set for a specific player
+    # {game}: the game set for
+    # {player}: the player handicapped/advantaged
     set: '{switch|{=|sign({player|handicap})}|0|Handicap removed from {player}|-1|{player}''s
-      avantage set to level {=|abs({player|handicap})}|{player}''s handicap set to
+      advantage set to level {=|abs({player|handicap})}|{player}''s handicap set to
       level {player|handicap}}'
+  # Messages relating to '/bm game set lives'
   lives:
     name: lives
     description: Sets players' initial lives
     usage: /{command|path} <game> <number>
     example: ''
     extra: ''
+    # The amount of lives has been set
+    # {game}: the game
     set: Lives set to {game|lives}
+  # Messages relating to '/bm game set minplayers'
   minplayers:
     name: minplayers
     description: Sets the min players before game can start
     usage: /{command|path} <game> <number>
     example: ''
     extra: ''
+    # The min players has been set
+    # {game}: the game that was set
     set: Min players set to {game|minplayers}
+    # Shown when a player tries to set the minplayers to <= 1 player
+    # {game}: the game
+    # {amount}: the amount that they tried to use
     more-than-zero: Min players cannot be less than one
+  # Messages relating to '/bm game set power'
   power:
     name: power
     description: Sets players' initial power
     usage: /{command|path} <game> <number>
     example: ''
     extra: ''
+    # The power has been set
+    # {game}: the game
     set: Power set to {game|power}
+  # Messages relating to '/bm game set prize'
   prize:
     name: prize
     description: Change a game's prize
     usage: /{command|path} <game> <material|pot|none> [amount]
     example: ''
     extra: ''
+    # The word meaning "what is paid is what is received"
+    # this command does not have the {command} argument
     pot: pot
+    # A word meaning "no prize"
+    # this command does not have the {command} argument
     none: none
+    # The pot has been set/removed
+    # {game}: the game that had the pot set
     set: '{switch|{game|haspot}|true|Prize set to a pot|{switch|{game|prize|amount}|0|Prize
       removed|prize set to {game|prize}}}'
+  # Messages relating to '/bm game set'
   set:
     name: set
     description: Change a game's settings
+  # Messages relating to '/bm game set suddendeath'
   suddendeath:
     name: suddendeath
     description: Sets when sudden death should happen
     usage: /{command|path} <game> <seconds>
     example: ''
     extra: ''
+    # A word meaning 'disable sudden death'
+    # this command does not have the {command} argument
     'off': 'off'
+    # Sudden death has been removed
+    # {game}: the game
     removed: Sudden death removed from {game}
+    # Sudden death time was set
+    # {game}: the game
     set: Sudden death set to {game|suddendeath} seconds
+  # Messages relating to '/bm game set timeout'
   timeout:
     name: timeout
     description: Sets a maximum game time
     usage: /{command|path} <game> <seconds>
     example: ''
     extra: ''
+    # A word meaning 'disable time out'
+    # this command does not have the {command} argument
     'off': 'off'
+    # Time out has been removed
+    # {game}: the game time out was removed from
     removed: Time out removed for game {game}
+    # Time out was set
+    # {game}: the game time out was set in
     set: Time out set to {game|timeout} seconds
+  # Messages relating to '/bm game convert'
   convert:
     name: convert
     description: Converts the structure under the cursor into a Bomberman game
     usage: /{command|path} <game>
     example: ''
     extra: Natural blocks are ignored when detecting structures
+    # Player tried to make a game with an already existing name
+    # {game}: the game that stopped the action from happening
     game-exists: Game {game} already exists
+    # The arena detection algorithm has started
+    # {game}: the name of the game being converted (not a valid game)
+    started: Conversion in progress...
+    # The game was converted successfully
+    # {game}: the created game
     success: Game {game} created
+  # Messages relating to '/bm game create'
   create:
     name: create
     description: Builds a Bomberman game
     usage: /{command|path} <game> [arena]
     example: ''
     extra: ''
+    # The game's name is already used
+    # {game}: the game that has the shared name 
     game-exists: Game {game} already exists
+    # The arena has stated being built
+    # The game that construction has started in
+    # {game}: the name of the game started (not a valid name)
     started: Creation started...
+    # The game has finished being built
+    # {game}: the game that was built
     success: Game {game} created
+    # The game was asked to be built with the default arena but it is not a valid arena
     default-missing: The default arena {arena} is missing!
+  # Messages relating to ''/bm game destroy
   destroy:
     name: destroy
     description: Destroy a game and revert the land to its previous state
     usage: /{command|path} <game>
     example: ''
     extra: 'See also: {aqua|/bm game forget <game>}'
+    # The game has been destroyed
+    # {game}: the game that was destroyed (this is a valid game)
     success: Game {game} destroyed
+  # Messages relating to '/bm game forget'
   forget:
     name: forget
     description: Forgets about a game but does not destroy/reset the arena
     usage: /{command|path} <game>
     example: ''
     extra: 'See also: {aqua|/bm game destroy <game>}'
+    # The game has been forgotten
+    # {game}: the forgotten game (this is a valid game)
     success: Game {game} forgotten
+  # Messages relating to '/bm game'
   game:
     name: game
-    description: All commands related to game configuation
+    description: All commands related to game configuration
+  # Messages relating to '/bm game list'
   gamelist:
     name: list
     description: Shows all existing games
     usage: /{command|path}
     example: ''
     extra: ''
+    # There are no games created
     no-games: No games
+    # What to put in the keys of the returned map
+    # {game}: the game that this entry is about
     key: '{game}'
+    # The value to show for this entry
+    # {game}: the game that this entry is about
     value: '{game|status}'
+  # Messages relating to '/bm game ignore'
   ignore:
     name: ignore
     description: Ignore all further messages from a game
     usage: /{command|path} <game>
     example: ''
     extra: ''
+    # The game is not longer being listened to
+    # {game}: the ignored game
     success: Game {game} ignored
+    # The player was not watching that game
+    # {game}: the game that was not being watched
     not-watched: You where not observing {game}
+  # Messages relating to '/bm game info'
   info:
     name: info
     description: Show information about a game
     usage: /{command|path} <game>
     example: ''
     extra: ''
-    status: Status
-    result: '{switch|{game|state}|waiting|Waiting|playing|In progress|starting|Starting|ending|Ending|unknown}'
-    players: Players
-    players-result: '{game|players}'
-    min-players: Min players
-    min-players-result: '{game|minplayers}'
-    max-players: Max players
-    max-players-result: '{game|maxplayers}'
-    initial-bombs: Init bombs
-    initial-bombs-result: '{game|bombs}'
-    initial-lives: Init lives
-    initial-lives-result: '{game|lives}'
-    initial-power: Init power
-    initial-power-result: '{game|power}'
-    fare-result: '{switch|{game|fare|amount}|0|No fee|{game|fare}}'
-    prize: Prize
-    prize-result: '{switch|{game|haspot}|true|Pot at {game|prize}|{switch|{game|prize|amount}|0|No
-      prize|{game|prize}}}'
-    suddendeath: Sudden death
-    suddendeath-result: '{switch|{game|suddendeath}|0,-1|Off|{game|suddendeath} seconds}'
-    timeout: Timeout
-    timeout-result: '{switch|{game|timeout}|0,-1|Off|{game|timeout} seconds}'
-    arena: Arena
-    arena-result: '{game|arena}'
+    # There can be up to 15 key-value pairs. Default bomberman only uses the first 12.
+    # The pattern for adding a key-value pair should be very obvious.
+    # All pairs have a {game} argument  
+    
+    1-key: Status
+    1-value: '{switch|{game|state}|waiting|Waiting|playing|In Progress|starting|Starting|ending|Ending|unknown}'
+    2-key: Players
+    2-value: '{game|players}'
+    3-key: Min players
+    3-value: '{game|minplayers}'
+    4-key: Max players
+    4-value: '{game|maxplayers}'
+    5-key: Init bombs
+    5-value: '{game|bombs}'
+    6-key: Init lives
+    6-value: '{game|lives}'
+    7-key: Init power
+    7-value: '{game|power}'
+    8-key: Entry fee
+    8-value: '{switch|{game|fare|amount}|0|No fee|{game|fare}}'
+    9-key: Prize
+    9-value: '{switch|{game|haspot}|true|Pot at {game|prize}|{switch|{game|prize|amount}|0|No prize|{game|prize}}}'
+    10-key: Sudden death
+    10-value: '{switch|{game|suddendeath}|0,-1|Off|{game|suddendeath} seconds}'
+    11-key: Timeout
+    11-value: '{switch|{game|timeout}|0,-1|Off|{game|timeout} seconds}'
+    12-key: Arena
+    12-value: '{game|arena}'
+    13-key: ''
+    13-value: ''
+    14-key: ''
+    14-value: ''
+    15-key: ''
+    15-value: ''
+  # Commands relating to '/bm game join'. Also see 'join.xxx' messages
   join:
     name: join
     description: Join a game
     usage: /{command|path} <game>
     example: ''
     extra: ''
+    # Cannot join because the game has already started
+    # {game}: the game that couldn't be joined
     game-started: Game has already started
+  # Messages relating to '/bm game leave'
   leave:
     name: leave
     description: Leave the game
     usage: /{command|path}
     example: ''
     extra: ''
+    # The player is not part of any game
     not-joined: You're not part of a game
+  # Messages relating to '/bm game protect'
   protect:
     name: protect
     description: Protects the arena from griefing
     usage: /{command|path} <game> [protection-type] <on|off>
     example: ''
     extra: ''
-    not-joined: You're not part of a game
-    failed: Couldn't remove you
+    # a word for "enable protections"
+    # do not assume any arguments (not even sender)
     enabled: enabled
+    # a word for "protection against placing blocks"
+    # do not assume any arguments (not even sender)
     placing: placing
+    # a word for "protection against players attacking other players"
+    # do not assume any arguments (not even sender)
     pvp: pvp
+    # a word for "protection against players destroying blocks"
+    # do not assume any arguments (not even sender)
     destroying: destroy
+    # a word for "protection against players being damaged"
+    # do not assume any arguments (not even sender)
     damage: damage
+    # a word for "protection against blocks burning"
+    # do not assume any arguments (not even sender)
     fire: fire
+    # a word for "protection against tnt/creepers/other explosions"
+    # do not assume any arguments (not even sender)
     explosion: explosion
+    # displayed when a protection has been enabled in a game
+    # {game}: the game that was enabled
+    # {protection}: the protection that was enabled (one of the words defined above)
     'on': Game {game} enabled {protection} protection
+    # Displayed when a protection has been disabled
+    # {game}: the game that the protection was disabled in
+    # {protection}: the protection that was disabled
     'off': Game {game} removed {protection} protection
-  scores:
-    name: scores
-    description: Displays the games scores
-    usage: /{command|path} <game>
-    example: ''
-    extra: ''
+  # Messages relating to '/bm language'
   language:
     name: language
     description: Sets what language to use
     usage: /{command|path} <lang>
     example: ''
     extra: ''
+    # The requested language is not known
+    # {lang}: the language asked for (not a valid language)
     invalid: Unknown language {lang}
+    # The players language was set
+    # {lang}: the language set
     success: Language set to {lang}
+  # Messages relating to command signs
   signs:
+    # Shown when a player breaks a sign or a block that a sign is attached to
+    # {block}: the block tried to be broken
+    # {signblock}: the block that the sign was on (might be the same as {block})
     cant_break: Command blocks cannot be broken. Use {aqua|/bm sign remove}
+    # Messages relating to '/bm sign'
     sign:
       name: sign
       description: Configures sign behaviour
+    # Messages relating to '/bm sign add'
     add:
       name: add
       description: Adds a command to a sign
       usage: /{command|path} <command>
       example: ''
       extra: ''
+      # Message to ask the player to add the command to a block
+      # {command}: the command that will get added
       prompt-click: Right click on the block to add the command to
+      # The command was successfully added
+      # {command}: the command that was added
+      # {block}: the block that the sign was added to
       added: Command added
+    # Messages relating to '/bm sign remove'
     remove:
       name: remove
       description: Removes all commands from a sign
       usage: /{command|path}
       example: ''
       extra: ''
+      # Message to ask the player for block to remove commands from
       prompt-click: Right click on the block to remove commands from
+      # Command removal was successful
+      # {block}: the block the signs were removed from
       success: Commands removed
+      # There were no commands on this block
+      # {block}: the block there were no commands on
       no-commands: No commands found on this block
 ```
