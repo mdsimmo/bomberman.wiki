@@ -17,7 +17,7 @@ Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is a
 
 If you don't want to translate the entire language file, you can specify the language that should be used when ever an entry is missing. To do this, add "language-default" to the file. You can even chain several languages together if you want to; but beware of circular loops: never state the backup language to be itself! 
 
-"English" is the language that is built into bomberman code. If you wish to override some of the messages, you can create an "english.lang" file and override the built-in messages. Note: If you do this, do NOT put "english" as the backup language as it would cause a circular loop. Just delete the line.
+"English" is the language that is built into bomberman code. If you wish to override some of the messages, you can create an "english.lang" file and override the built-in messages. Note: If you do this, do NOT put "english" as the backup language as it would cause a circular loop.
 
 You can specify the language that player's will see by default by adding "language-default" in the config file.
 
@@ -44,13 +44,16 @@ The switch statement can be used similar to a large if statement. It's syntax is
     {switch|value|test1|result1|...|testn|resultn|default}
 
 This is much the same as the pseudo code:
+```
     if value == test1:
       return result1
     ...
-    else if testn == value
+    elsif value == testn:
       return resultn
-
-The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1" (but I will change it to do so in a future update). Also, **switch statements must have a default argument**.
+    else
+      return default
+```
+The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1" (this is a flaw which will get fixed in a future update). Also, **switch statements must have a default argument**.
 
 Sometimes, multiple values should have the same result. This can be done by adding a comma between the test values. eg:
 
