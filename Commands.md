@@ -40,6 +40,20 @@ Description: Sets specific atributes about the game.
 
 Usage: <code>bm game set &lt;atribute&gt; &lt;value&gt;</code>
 
+Valid attributes are:
+* <code>arena</code>
+* <code>autostart</code>
+* <code>autostartdelay</code>
+* <code>bombs</code>
+* <code>fare</code>
+* <code>handicap</code>
+* <code>lives</code>
+* <code>minplayers</code>
+* <code>power</code>
+* <code>prize</code>
+* <code>suddendeath</code>
+* <code>timeout</code>
+
 Permission: bomberman.dictator
 
 #### Force
