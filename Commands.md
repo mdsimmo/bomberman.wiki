@@ -2,6 +2,8 @@ A list of all commands:
 
 '''Note: the <code>game</code> parameter is not needed once you have interacted with a game. It will automatically default to the last game that you interacted with.'''
 
+
+
 ## Bm
 
 ### Game
