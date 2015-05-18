@@ -37,6 +37,50 @@ Usage: <code>bm game forget &lt;game&gt;</code>
 
 Permission: bomberman.dictator  
 
+
+#### Join
+Description: Makes the player join into a game
+
+Usage: <code>bm game join &lt;game&gt;</code>
+
+Permission: bomberman.player
+
+#### Leave
+Description: The player will leave the game they are joined into
+
+Usage: <code>bm game leave</code>
+
+permission: bomberman.player
+
+#### Protect
+Description: Protects the game's arena from griefing. Only players with "bomberman.void-protection" permision will be able to by-pass the protections. This will '''not''' effect the players that are playing bomberman.
+
+Usage: 
+* <code>bm game protect &lt;game&gt; &lt;true/false&gt;</code> - enable/disable protection
+* <code>bm game protect &lt;game&gt; &lt;option&gt; &lt;true/false&gt;</code> - enable/disable a specific protection option. this may be :
+** <code>placing</code> - protects from blocks being placed
+** <code>pvp</code> - protects from players hitting other players
+** <code>destroy</code> - protects blocks from being destroyed
+** <code>damage</code> - protects players from being damaged from any source
+** <code>fire</code> - protects the arena from fire damage
+** <code>explosion</code> - protects from any type of explosion
+
+Permission: bomberman.dictator
+
+#### List
+Description: Lists all games
+
+Usage: <code>bm game list</code>
+
+Permission: bomberman.observer
+
+#### Info
+Description: Displays information about the game
+
+Usage: <code>bm game info &lt;game&gt;</code>
+
+Permission: bomberman.observer
+
 #### Set
 Description: Sets specific atributes about the game.
 
@@ -82,49 +126,6 @@ Description: Forces the game to reset; ie, rebuild the arena to a pristine state
 Usage: <code>bm game force reset &lt;game&gt;</code>
 
 Permission: bomberman.operator
-
-#### Join
-Description: Makes the player join into a game
-
-Usage: <code>bm game join &lt;game&gt;</code>
-
-Permission: bomberman.player
-
-#### Leave
-Description: The player will leave the game they are joined into
-
-Usage: <code>bm game leave</code>
-
-permission: bomberman.player
-
-#### Protect
-Description: Protects the game's arena from griefing. Only players with "bomberman.void-protection" permision will be able to by-pass the protections. This will '''not''' effect the players that are playing bomberman.
-
-Usage: 
-* <code>bm game protect &lt;game&gt; &lt;true/false&gt;</code> - enable/disable protection
-* <code>bm game protect &lt;game&gt; &lt;option&gt; &lt;true/false&gt;</code> - enable/disable a specific protection option. this may be :
-** <code>placing</code> - protects from blocks being placed
-** <code>pvp</code> - protects from players hitting other players
-** <code>destroy</code> - protects blocks from being destroyed
-** <code>damage</code> - protects players from being damaged from any source
-** <code>fire</code> - protects the arena from fire damage
-** <code>explosion</code> - protects from any type of explosion
-
-Permission: bomberman.dictator
-
-#### List
-Description: Lists all games
-
-Usage: <code>bm game list</code>
-
-Permission: bomberman.observer
-
-#### Info
-Description: Displays information about the game
-
-Usage: <code>bm game info &lt;game&gt;</code>
-
-Permission: bomberman.observer
 
 ### Arena
 
