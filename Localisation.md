@@ -7,13 +7,15 @@ There are a huge amount of messages in bomberman (384 at the time of writing) so
 
 To use the translations on bukkit, you must:
 
-1. Export the translation int "lua table additions" style (any other style won't work)
-2. Save the exported text into a file in the bomberman plugin directory (any filename is fine)
-3. Run the command: <code>/bm language fromlua frenchlua.txt french</code>
+1. Export the translation in "lua table additions" format (any other format won't work)
+2. Save the exported text into a file in the bomberman plugin directory (any filename is fine, eg frenchlua.txt)
+3. Run the command: <code>/bm language fromlua frenchlua.txt french</code> **from the console**
+4. A reload of the server will be needed if you have overwritten a language.
+5. You can now delete the lua file (it you want to).
 
-If you've fully translated bomberman into your own language, then please uploaded to bukkit:
+If you've fully (or mostly) translated bomberman into your own language, then please uploaded to bukkit:
 
-1. Run the command <code>/bm language tolua german germanlua.txt</code>
+1. Run the command <code>/bm language tolua german germanlua.txt</code> from the console
 2. Open the newly created file (called german.txt in the above example) and copy everything inside it
 3. On bomberman's bukkit's localisation page, go to "import"
 4. Paste in the data and click import. Make sure the format is in "additive lua style dictionary-stlyle table"
