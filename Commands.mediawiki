@@ -2,8 +2,6 @@ A list of all commands:
 
 '''Note: the <code>game</code> parameter is not needed once you have interacted with a game. It will automatically default to the last game that you interacted with.'''
 
-
-
 == Bm ==
 
 === Game ===
@@ -199,7 +197,7 @@ Permission: bomberman.sign-maker
 
 ==== Set ====
 
-Description: sets the language of the player (see [Localisation](https://github.com/mdsimmo/Bomberman/wiki/Localisation) for more info)
+Description: sets the language of the player (see [[https://github.com/mdsimmo/Bomberman/wiki/Localisation|Localisation]] for more info)
 
 Usage: <code>bm language set <language></code>
 
@@ -207,7 +205,7 @@ Permission: bomberman.observer
 
 ==== FromLua ====
 
-Description: imports a language from a lua file (see [Localisation](https://github.com/mdsimmo/Bomberman/wiki/Localisation) for more info)
+Description: imports a language from a lua file (see [[https://github.com/mdsimmo/Bomberman/wiki/Localisation|Localisation]] for more info)
 
 Usage: <code>bm language fromlua <textfile> <languagename></code>
 
@@ -215,7 +213,7 @@ Permission: console only
 
 ==== ToLua ====
 
-Description: exports a language to a lua file (see [Localisation](https://github.com/mdsimmo/Bomberman/wiki/Localisation) for more info)
+Description: exports a language to a lua file (see [[https://github.com/mdsimmo/Bomberman/wiki/Localisation|Localisation]] for more info)
 
 Usage: <code>bm language tolua <textfile> <languagename></code>
 
