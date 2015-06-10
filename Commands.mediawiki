@@ -2,13 +2,11 @@ A list of all commands:
 
 '''Note: the <code>game</code> parameter is not needed once you have interacted with a game. It will automatically default to the last game that you interacted with.'''
 
+== Bm ==
 
+=== Game ====
 
-## Bm
-
-### Game
-
-#### Create
+==== Create ====
 
 Description: Creates a game with the name given by <code>game</code>. All future commands must use this name to reference the game. if <code>arena</code> is specified, then the game will be initially built using that arena.
 
@@ -16,21 +14,24 @@ Usage: <code>bm game create &lt;game&gt; [arena]</code>
 
 Permission: bomberman.dictator
 
-#### Convert
+==== Convert ====
+
 Description: Converts the structure you are looking at into a bomberman arena. <code>game</code> will be the name of the game and the arena style.
 
 Usage: <code>bm game convert &lt;game&gt;</code>
 
 Permission: bomberman.dictator
 
-#### Destroy
+==== Destroy ====
+
 Description: Destroys a game. Completely removes the game from the world making all blocks revert to how they were before the game was created.
 
 Usage: <code>bm game destroy &lt;game&gt;</code>
 
 Permission: bomberman.dictator
 
-#### Forget
+==== Forget ====
+
 Description: like <code>bm game destroy</code> but does not destroy the arena.
 
 Usage: <code>bm game forget &lt;game&gt;</code>
@@ -38,21 +39,24 @@ Usage: <code>bm game forget &lt;game&gt;</code>
 Permission: bomberman.dictator  
 
 
-#### Join
+==== Join ====
+
 Description: Makes the player join into a game
 
 Usage: <code>bm game join &lt;game&gt;</code>
 
 Permission: bomberman.player
 
-#### Leave
+==== Leave ====
+
 Description: The player will leave the game they are joined into
 
 Usage: <code>bm game leave</code>
 
 permission: bomberman.player
 
-#### Protect
+==== Protect ====
+
 Description: Protects the game's arena from griefing. Only players with "bomberman.void-protection" permision will be able to by-pass the protections. This will '''not''' effect the players that are playing bomberman.
 
 Usage: 
@@ -67,21 +71,24 @@ Usage:
 
 Permission: bomberman.dictator
 
-#### List
+==== List ====
+
 Description: Lists all games
 
 Usage: <code>bm game list</code>
 
 Permission: bomberman.observer
 
-#### Info
+==== Info ====
+
 Description: Displays information about the game
 
 Usage: <code>bm game info &lt;game&gt;</code>
 
 Permission: bomberman.observer
 
-#### Set
+==== Set ====
+
 Description: Sets specific atributes about the game.
 
 Usage: <code>bm game set &lt;atribute&gt; &lt;value&gt;</code>
@@ -102,10 +109,12 @@ Valid attributes are:
 
 Permission: bomberman.dictator
 
-#### Force
+==== Force ====
+
 Description: Contains commands that the game would normally do by itself
 
-##### Start
+===== Start =====
+
 Description: Forces the game to start. This will normally happen once the minimum amount of players have joined.
 
 Usage: <code>bm game force start &lt;game&gt;</code>
@@ -113,30 +122,34 @@ Usage: <code>bm game force start &lt;game&gt;</code>
 Permission: bomberman.operator
 
 
-##### Stop
+===== Stop =====
+
 Description: Forces the game to stop. This will normally happen once all but one player has died
 
 Usage: <code>bm game force stop &lt;game&gt;</code>
 
 Permission: bomberman.operator
 
-##### Reset
+===== Reset =====
+
 Description: Forces the game to reset; ie, rebuild the arena to a pristine state. This will normally happen directly after a game has finished.
 
 Usage: <code>bm game force reset &lt;game&gt;</code>
 
 Permission: bomberman.operator
 
-### Arena
+=== Arena ====
 
-#### Create
+==== Create ====
+
 Description: Creates an arena with the name given by <code>arena</code>. All future commands must reference the arena by this name. The arena will be made from the structure you are looking at.
 
 Usage: <code>bm arena create &lt;arena&gt;</code>
 
 Permission: bomberman.arena
 
-#### Edit
+==== Edit ====
+
 Description: Any blocks placed/destroyed by the player will be editing in the game's arena. This will effect all games that reference that arena.
 
 Usage: 
@@ -147,45 +160,50 @@ Usage:
 
 Permission: bomberman.arena
 
-#### Delete
+==== Delete ====
+
 Description: permanently deletes an arena's save file
 
 Usage: <code>bm arena delete &lt;arena&gt;</code>
 
 Permission: bomberman.arena
 
-#### List
+==== List ====
+
 Description: Lists all the possible arenas
 
 Usage: <code>bm arena list</code>
 
 Permission: bomberman.observer
 
-### Sign
+=== Sign ====
 
-#### Add
+==== Add ====
+
 Description: adds a command to a block. Note: the block does not have to be a sign and a single block can have multiple signs. Also, commands on blocks will get stored in an arena's save file.
 
 Usage: <code>bm sign add &lt;command&gt;</code> (then click on a block)
 
 Permission: bomberman.sign-maker
 
-#### Remove
+==== Remove ====
+
 Description: Removes all commands from a block.
 
 Usage: <code>bm sign remove</code>
 
 Permission: bomberman.sign-maker
-### Language
+=== Language ====
 
-#### Set
+==== Set ====
+
 Description: sets the language of the player (see [Localisation](https://github.com/mdsimmo/Bomberman/wiki/Localisation) for more info)
 
 Usage: <code>bm language set &lt;language&gt;</code>
 
 Permission: bomberman.observer
 
-#### FromLua
+==== FromLua ====
 
 Description: imports a language from a lua file (see [Localisation](https://github.com/mdsimmo/Bomberman/wiki/Localisation) for more info)
 
@@ -193,7 +211,7 @@ Usage: <code>bm language fromlua &lt;textfile&gt; &lt;languagename&gt;</code>
 
 Permission: console only
 
-#### ToLua
+==== ToLua ====
 
 Description: exports a language to a lua file (see [Localisation](https://github.com/mdsimmo/Bomberman/wiki/Localisation) for more info)
 
@@ -201,9 +219,10 @@ Usage: <code>bm language tolua &lt;textfile&gt; &lt;languagename&gt;</code>
 
 Permission: console only
 
-### Other Commands
+=== Other Commands ====
 
-#### Reset Health
+==== Reset Health ====
+
 Description: Due to a bug, bomberman will sometimes permanently set a player's max health to 3 hearts. As a quick fix, this command can be used to reset the players max health.
 
 Usage: <code>bm resetheath &lt;player&gt; [amount]</code>
