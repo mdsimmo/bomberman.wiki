@@ -1,4 +1,4 @@
-Bomberman has several permissions that players can have. For exact commands that players can issue, see [[commands]].
+Bomberman has several permissions that players can have. For exact commands that players can use, see [[commands]].
 
 === Observer ===
 * Permission: <code>bomberman.observer</code>
@@ -7,22 +7,22 @@ Bomberman has several permissions that players can have. For exact commands that
 
 === Player ===
 * Permission: <code>bomberman.player</code>
-* Description: Lets players join/leave games
+* Description: Lets players participate in games
 * Default: everyone
 
 === Operator ===
 * Permission: <code>bomberman.operator</code>
-* Description: lets players control the starting/stopping processes.
+* Description: lets players control the starting/stopping processes of a game, but cannot alter settings.
 * Default: ops
 
 === Dictator ===
 * Permission: <code>bomberman.dictator</code>
-* Description: lets players control all the settings of a games
+* Description: lets players control all the settings of a games and build arenas.
 * Default: ops
 
-=== Arena editting ===
+=== Arena editing ===
 * Permission: <code>bomberman.arena</code>
-* Description: lets players create and edit arenas
+* Description: lets players create and edit arenas. This is just designing the arena, the actual creation (i.e. placing blocks) is done by dictators.
 * Default: ops
 
 === Protection void ===
