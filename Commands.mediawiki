@@ -6,7 +6,7 @@ A list of all commands:
 
 == Bm ==
 
-=== Game ====
+=== Game ===
 
 ==== Create ====
 
@@ -140,7 +140,7 @@ Usage: <code>bm game force reset <game></code>
 
 Permission: bomberman.operator
 
-=== Arena ====
+=== Arena ===
 
 ==== Create ====
 
@@ -178,7 +178,7 @@ Usage: <code>bm arena list</code>
 
 Permission: bomberman.observer
 
-=== Sign ====
+=== Sign ===
 
 ==== Add ====
 
@@ -195,7 +195,7 @@ Description: Removes all commands from a block.
 Usage: <code>bm sign remove</code>
 
 Permission: bomberman.sign-maker
-=== Language ====
+=== Language ===
 
 ==== Set ====
 
@@ -221,7 +221,7 @@ Usage: <code>bm language tolua <textfile> <languagename></code>
 
 Permission: console only
 
-=== Other Commands ====
+=== Other Commands ===
 
 ==== Reset Health ====
 
