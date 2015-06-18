@@ -27,6 +27,6 @@ All these settings can be overriden in the individual game files.
 ** gameover - the time before the game ends. Set to -1 to remove.
 * protection:
 ** enabled - whether there should be any protection or not
-** <options> - set to true/false to enable/disable.
+** &lt;options&gt - set to true/false to enable/disable.
 * initialitems: A list of ItemStacks specifying what players should start with
 * arena- the games arena
