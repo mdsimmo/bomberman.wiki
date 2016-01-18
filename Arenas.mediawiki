@@ -29,12 +29,12 @@ There are two ways to edit an arena:
 ==== Small changes ====
 If you want to only make small changes to the arena, then you can:
 # type <code>bm arena edit <game></code> - note that you specify a game, not an arena
-# make youre changes (any changes made before the previous command was typed will not be saved)
+# make your changes (any changes made before the previous command was typed will not be saved)
 # type <code>bm arena edit save</code>
 # Changes saved
 
 ==== Large changes ====
-'' Note: you should not make an arena's boundries bigger if the arena is being used by a game''
+'' Note: you should not make an arena's boundaries bigger if the arena is being used by a game''
 
 Larger changes can be done by:
 # Make your changes
@@ -44,10 +44,9 @@ Larger changes can be done by:
 === Sharing an arena ===
 All arenas are saved in the "/plugin/bomberman/" directory. All arena files end in ".arena". Some styles will end in ".old.arena" which hold how the world looked before the arena was built.
 
-To share the arena, just copy the file and give it to whoever you want. To install an arena, just copy the ile into the "/plugin/bomberman/" directory. No reload of the server is needed for the arena to be registered.
+To share the arena, just copy the file and give it to whoever you want. To install an arena, just copy the file into the "/plugin/bomberman/" directory. No reload of the server is needed for the arena to be registered.
 
 === Some notes ===
-* Defining a very large arena may cause significant lag to the server
-* Building a large building will ''not'' cause the server to lag since it is generated over several ticks. However, it may take some time to build (100 blocks a tick).
-* To advoid the style becoming infinitely big; dirt, stone, sand, sandstone, gravel, leaves, grass, netherrack, bedrock, water and lava are ignored from the structure detection. However, arenas are just defined by a box so they can still become part of a structure if they are surrounded by other blocks.
-* Be very carefull when building the arena in places like towns where the structure detection could propergate to detect the entire town (and cause stackoverflow errors and crash the server). Make sure there are no blocks (except those mentioned above) touching the arena ''before'' creating it.
+* Building/creating a large building will ''not'' cause the server to lag since it is generated over several ticks. However, it may take some time to build/create.
+* To avoid the style becoming infinitely big; dirt, stone, sand, sandstone, gravel, leaves, grass, netherrack, bedrock, water and lava are ignored from the structure detection. However, arenas are just defined by a box so they can still become part of a structure if they are surrounded by other blocks.
+* Be very careful when building the arena in places like towns where the structure detection could propagate to detect the entire town (and cause stackoverflow errors and crash the server). Make sure there are no blocks (except those mentioned above) touching the arena ''before'' creating it.
