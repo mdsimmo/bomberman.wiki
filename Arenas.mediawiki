@@ -1,15 +1,13 @@
 === Overview ===
 "Arena's" (previously called "styles") define how a game looks. By using arenas, all the blocks in a structure are recored so players can blow the the building up and then have them regenerate. Arena's are fully customisable by ops.
 
-Once created, an arena may be used to build as many games as the player wants.
-
-Arenas can also be shared with the world.
+Once created, an arena may be used to build as many games or worlds as the player wants.
 
 === Creating an arena  ===
 To create an arena:
 # Build a structure. Use wool to mark spawn points. (Future versions will use colored wool to mark teams)
-# Look at the structure
-# Type <code>bm arena create <name></code> where <code>name</code> is the some unique identifier for your arena (eg, <code>darkcastle</code> or <code>clasicwood</code>) (no spaces alowed)
+# Position your cross hair over the structure
+# Type <code>bm arena create <name></code> where <code>name</code> is the some unique identifier for your arena (eg, <code>darkcastle</code> or <code>clasicwood</code>) (no spaces allowed)
 # Go to where you want you're game and type <code>bm game create <game> <arena></code> where <code>game<code> is an identifier for your game and <code>arena</code> is the name of the arena you just created
 # You now have your very own bomberman game with your own arena :)
 
