@@ -1,5 +1,5 @@
 === Overview ===
-"Arena's" (previously called "styles") define how a game looks. By using arenas, all the blocks in a structure are recored so players can blow the the building up and then have them regenerate. Arena's are fully customisable by ops.
+"Arena's" define how a game looks. By using arenas, all the blocks in a structure are recored so players can blow the the building up and then have them regenerate. Arena's are fully customisable by ops.
 
 Once created, an arena may be used to build as many games or worlds as the player wants.
 
