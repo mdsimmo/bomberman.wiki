@@ -2,16 +2,18 @@ Almost all messages and command names in Bomberman are fully customisable to sui
 
 **Note: Localisation is only possible in v0.1.0 and up**
 
-## Grab a pre translated translation
+# Grab a pre translated translation
 There are a large amount of phrases in bomberman (384 at the time of writing) so help yourself out by grabbing a pre-translated file. You can find them in bomberman's bukkit's [localisation page](http://dev.bukkit.org/bukkit-plugins/bomberman/localization/) (currently only has French translation).
 
 To use the translations on bukkit, you must:
 
 1. Export the translation in "lua table additions" format (any other format won't work)
-2. Save the exported text into a file in the bomberman plugin directory (any filename is fine, eg frenchlua.txt)
-3. Run the command: <code>/bm language fromlua frenchlua.txt french</code> **from the console**
+2. Save the exported text into a file in the bomberman plugin directory (any file name is fine, eg frenchlua.txt)
+3. Run the command: <code>/bm language fromlua frenchlua.txt french</code> **from the console**. You can call your language whatever you want
+4. Back in Bomberman's plugin folder, a file named "french.lang" should have been created. Open that and make sure it contains all the translations. 
 4. A reload of the server will be needed if you have overwritten a language.
 5. You can now delete the lua file (it you want to).
+6. Configure your server's language (see section below)
 
 If you've fully (or mostly) translated bomberman into your own language, then please uploaded to bukkit:
 
@@ -19,6 +21,24 @@ If you've fully (or mostly) translated bomberman into your own language, then pl
 2. Open the newly created file (called german.txt in the above example) and copy everything inside it
 3. On bomberman's bukkit's localisation page, go to "import"
 4. Paste in the data and click import. Make sure the format is in "additive lua style dictionary-stlyle table"
+
+# Configuring your Language
+Once you've gotten your language made, you then need to tell Bomberman to use it. There are two ways to do this:
+
+## For a single player
+
+1. In the game, run ///bm language set <languge>//
+
+This will set the language for the player that ran the command. The setting will be lost when the server reloads. Any player can change their own language whenever they want.
+
+## For the entire server
+
+1. Open up Bomberman's config folder (located at "plugins/Bomberman/config.yml")
+2. Find the property "language-default" (it's generally at the end of the file)
+3. Set the value to your language (e.g. 'french' in the above example)
+
+# Make your own language
+Bomberman tries to make writing new languages as easy as possible. The rest of this document shows how to make your own language. It is often helpful to start with the full English file provided at the end of this page. Once you've finished translating, please help others out by uploading your localisation file (see the "Grab a pre translated translation" section above).
 
 ## File structure
 To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". The language's name will be whatever precedes ".lang". For instance, "french.lang" will be called "french". 
