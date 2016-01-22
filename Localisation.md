@@ -3,17 +3,17 @@ Almost all messages and command names in Bomberman are fully customisable to sui
 **Note: Localisation is only possible in v0.1.0 and up**
 
 # Grab a pre translated translation
-There are a large amount of phrases in bomberman (384 at the time of writing) so help yourself out by grabbing a pre-translated file. You can find them in bomberman's bukkit's [localisation page](http://dev.bukkit.org/bukkit-plugins/bomberman/localization/) (currently only has French translation).
+There are a large amount of phrases in bomberman (384 at the time of writing) so help yourself out by grabbing a pre-translated file. You can find them in bomberman's bukkit's [localisation page](http://dev.bukkit.org/bukkit-plugins/bomberman/localization/) (currently has French and German translations).
 
 To use the translations on bukkit, you must:
 
-1. Export the translation in "lua table additions" format (any other format won't work)
-2. Save the exported text into a file in the bomberman plugin directory (any file name is fine, eg frenchlua.txt)
+1. Export the translation in **"lua table additions"** format. Any other format won't work!
+2. Copy the exported text into a file in the bomberman plugin directory. Any file name is fine, eg frenchlua.txt
 3. Run the command: <code>/bm language fromlua frenchlua.txt french</code> **from the console**. You can call your language whatever you want
 4. Back in Bomberman's plugin folder, a file named "french.lang" should have been created. Open that and make sure it contains all the translations. 
-4. A reload of the server will be needed if you have overwritten a language.
-5. You can now delete the lua file (it you want to).
-6. Configure your server's language (see section below)
+5. A reload of the server will be needed if you have overwritten a language.
+6. You can now delete the lua file (it you want to).
+7. Configure your server's language (see section below)
 
 If you've fully (or mostly) translated bomberman into your own language, then please uploaded to bukkit:
 
