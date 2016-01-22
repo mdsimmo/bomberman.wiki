@@ -34,12 +34,11 @@ If you want to only make small changes to the arena, then you can:
 # Changes saved
 
 ==== Large changes ====
-'' Note: you should not make an arena's boundaries bigger if the arena is being used by a game''
-
 Larger changes can be done by:
 # Make your changes
 # Look at the arena
-# type <code>bm arena create <arena></code>. This will line just creates a new arena that overrides that old one. 
+# type <code>/bm arena create <arena></code>. You will have to change the name of the arena as bomberman doesn't let inuse arenas be altered.
+# <code>/bm game set arena <game> <arena></code>
 
 === Sharing an arena ===
 All arenas are saved in the "/plugin/bomberman/" directory. All arena files end in ".arena". Some styles will end in ".old.arena" which hold how the world looked before the arena was built.
