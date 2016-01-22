@@ -27,7 +27,7 @@ Once you've gotten your language made, you then need to tell Bomberman to use it
 
 ## For a single player
 
-1. In the game, run <code>/bm language set <languge></code>
+1. In the game, run <code>/bm language set &lt;language&gt;</code>
 
 This will set the language for the player that ran the command. The setting will be lost when the server reloads. Any player can change their own language whenever they want.
 
