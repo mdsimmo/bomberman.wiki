@@ -153,9 +153,10 @@ Note: only arguments that return a number are allowed in equations.
              | bombs: the player's current bombs (if in a game)
              | power: the player's current power (if in a game)
              | handicap: the player's handicap level (if in a game)
- item        | _none_: a basic description of the item
-             | material: The items material type
-             | amount: item stacks quantity
+ payment     | _none_: a basic description of the payment
+             | ptype: The payment type. One of nothing, item, pot, economy or xp
+             | amount: the size of the payment (not included on nothing and pot types)
+             | type: the item material (only for item type)
  block       | _none_: same as material
              | material: the block's material
              | x,y,z: the block's x,y and z co-ordinates
@@ -559,13 +560,17 @@ command:
   fare:
     name: fare
     description: Change a game's fare
-    usage: /{command|path} <game> <material|none> [amount]
+    usage: /{command|path} <game> <material|xp|inhand|money|none> [amount]
     example: ''
     extra: material must be the name in bukkit's code
     # the fare has been set (or removed)
     # {game}: the game
-    set: '{switch|{game|fare|amount}|0|Fare removed|Fare set to {game|fare}}'
+    set: 'Fare set to {game|fare}'
+    # these all have the same meaning as command.prize.xxx
     none: none
+    xp: xp
+    money: money
+    inhand: inhand
   # Messages relating to '/bm game set handicap'
   handicap:
     name: handicap
@@ -617,7 +622,7 @@ command:
   prize:
     name: prize
     description: Change a game's prize
-    usage: /{command|path} <game> <material|pot|none> [amount]
+    usage: /{command|path} <game> <material|pot|xp|inhand|money|none> [amount]
     example: ''
     extra: ''
     # The word meaning "what is paid is what is received"
@@ -626,9 +631,18 @@ command:
     # A word meaning "no prize"
     # this command does not have the {command} argument
     none: none
+    # A word meaning "experience"
+    # this command does not have the {command} argument
+    xp: xp
+    # A word for vault economy system
+    # this command does not have the {command} argument
+    money: money
+    # A word for the item that the player is holding
+    # this command does not have the {command} argument
+    inhand: inhand
     # The pot has been set/removed
     # {game}: the game that had the pot set
-    set: '{switch|{game|haspot}|true|Prize set to a pot|{switch|{game|prize|amount}|0|Prize
+    set: 'Prize set to {game|prize}'
       removed|prize set to {game|prize}}}'
   # Messages relating to '/bm game set'
   set:
