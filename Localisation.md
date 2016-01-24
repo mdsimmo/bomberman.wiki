@@ -38,7 +38,7 @@ This will set the language for the player that ran the command. The setting will
 3. Set the value to your language (e.g. 'french' in the above example)
 
 # Make your own language
-Bomberman tries to make writing new languages as easy as possible. The rest of this document shows how to make your own language. It is often helpful to start with the full English file provided [here](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.lang). Once you've finished translating, please help others out by uploading your localisation file (see the "Grab a pre translated translation" section above).
+Bomberman tries to make writing new languages as easy as possible. The rest of this document shows how to make your own language. It is often helpful to start with the full English file provided [here](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.lang). You can also have the file auto generate by running the command: <code>/bm language newlang &lt;language&gt;</code>. Once you've finished translating, please help others out by uploading your localisation file (see the "Grab a pre translated translation" section above).
 
 ## File structure
 To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". The language's name will be whatever precedes ".lang". For instance, "french.lang" will be called "french". 
@@ -161,4 +161,4 @@ Note: only arguments that return a number are allowed in equations.
 
 ## Default/english lang file
 
-The default English language file has been moved to the [resource folder](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.lang)
+The default English language file has been moved to the [resource folder](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.lang). You can auto generate the English file by running <code>/bm language newlang &lt;language&gt;</code>
