@@ -31,6 +31,11 @@ Bomberman has several permissions that players can have. For exact commands that
 * Default: ops
 
 === Sign maker ===
-* Permission: <code>sign-maker</code>
+* Permission: <code>bomberman.sign-maker</code>
 * Description: Player is able to add/remove commands on blocks
+* Default: ops
+
+=== Overlord ===
+* Permission: <code>bomberman.overlord</code>
+* Description: Player is able to use commands to configure bomberman
 * Default: ops
