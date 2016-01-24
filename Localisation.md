@@ -316,14 +316,11 @@ timeout:
     players: Game timed out!
     observers: Game {game} timed out!
     all: ''
-# See 'scores.announce'. This is only used in v0.1.0
-score:
-  anounce: 'The winners are:'
 # Display of scores when a game ends
 scores:
   # A message that precedes 'scores.winners'
   # {game}: the game
-  announce: The winners of {game} are:
+  announce: 'The winners of {game} are:'
   # How to show the list of winners. This will be shown to all game's observers
   # The first 8 winners will have this line displayed for them
   # {game}: the game
@@ -643,7 +640,6 @@ command:
     # The pot has been set/removed
     # {game}: the game that had the pot set
     set: 'Prize set to {game|prize}'
-      removed|prize set to {game|prize}}}'
   # Messages relating to '/bm game set'
   set:
     name: set
