@@ -209,7 +209,7 @@ Description: imports a language from a lua file (see [[Localisation]] for more i
 
 Usage: <code>bm language fromlua <textfile> <languagename></code>
 
-Permission: console only
+Permission: bomberman.overlord
 
 ==== ToLua ====
 
@@ -217,7 +217,15 @@ Description: exports a language to a lua file (see [[Localisation]] for more inf
 
 Usage: <code>bm language tolua <textfile> <languagename></code>
 
-Permission: console only
+Permission: bomberman.overlord
+
+=== Reset ===
+
+Description: resets the cache of all languages
+
+Usage: <code>bm language reset</code>
+
+Permission: bomberman.overlord 
 
 === Other Commands ===
 
@@ -227,4 +235,4 @@ Description: Due to a bug, bomberman will sometimes permanently set a player's m
 
 Usage: <code>bm resetheath <player> [amount]</code>
 
-Permission: console only
+Permission: bomberman.overlord
