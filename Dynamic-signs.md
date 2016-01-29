@@ -1,6 +1,6 @@
 **Warning: This feature is experimental and will likely change behaviour**
 
-Dynamic signs let's signs be updated with a game. This allows server owners to make signs that show (for example) the amount of players currently in a game.
+Dynamic signs let's signs be updated with info about a game. This allows server owners to make signs that show (for example) the amount of players currently in a game.
 
 # Usage
 
