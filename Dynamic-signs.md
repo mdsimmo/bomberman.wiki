@@ -24,8 +24,8 @@ That will display on the second from bottom line of a sign as something like:
 
 If you want multiple lines of the same sign to update dynamically, then simply run the command multiple times with different line numbers.
 
-## Changing/Deleting a line
+## Changing/deleting a line
 
-To change a line, simply run the command again with the new text. The old dynamic text will be destroyed. To delete a line, run the command again but set the text to <code>[delete]</code> (with the square brackets). 
+To change a line, simply run the command again with the new text. The old dynamic text will be destroyed. 
 
-The line on the sign will become empty
+To delete a line, run the command again but set the text to <code>[delete]</code> (with the square brackets). The line on the sign will become empty.
