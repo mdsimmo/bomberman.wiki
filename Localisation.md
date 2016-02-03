@@ -80,7 +80,9 @@ Equations are easy to implement. The syntax is as follows:
 
     {=|equation}
 
-The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic operations/functions. Bomberman has also added the "sign( n )" function (which returns -1, 0 or 1 for negative, 0 or positive numbers respectively)
+The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic operations/functions. Bomberman has also added the "sign(n)" function (which returns -1, 0 or 1 for negative, 0 or positive numbers respectively).
+
+For example: <code>5+6={=|5+6}</code> will display as <code>5+6=11</code>
 
 ### Switch clause
 The switch statement can be used similar to a large if statement. It's syntax is:
