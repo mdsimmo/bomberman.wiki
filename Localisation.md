@@ -63,9 +63,17 @@ Bomberman uses it's own little syntax for ease of writing messages.
 ### Colors
 Messages can be colored like so:
 
-    {Green|my message is {Blue|multi} color }
+    {Green|My message is {Blue|multi} color}
 
-Note that this is much better than the [formatting codes](http://minecraft.gamepedia.com/Formatting_codes) in Minecraft as it starts and ends colors in the right places. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
+You can also apply formatting codes like so:
+
+    {Green|{Bold|I'm big and green!}}
+
+Note that this is much better than using the [Minecraft formatting codes](http://minecraft.gamepedia.com/Formatting_codes) as it starts and ends colors and formats in the right places. Minecraft color codes also reset format codes; the Bomberman color scheme will ensure that everything inside the braces is what you said it is. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
+
+If you have an outer message that is formatting an inner message in an undesired color/style, then you can use the reset code. This will remove all traces of the outer formatting for the duration of the brace. For example:
+
+    {Green|{Bold|Blue and ugly - {reset|No formatting here}}} 
 
 ### Equations
 Equations are easy to implement. The syntax is as follows:
