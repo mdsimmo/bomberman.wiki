@@ -20,7 +20,7 @@ If you've fully (or mostly) translated bomberman into your own language, then pl
 1. Run the command <code>/bm language tolua <language> <luaFilename></code> from the console. For example: <code>/bm language tolua french <frenchlua.txt></code>
 2. Open the newly created file called "luaFileName" ("frenchlua.txt" in the example) and copy everything inside it
 3. On bomberman's bukkit's localisation page, go to "import"
-4. Paste in the data and click import. Make sure the format is in "additive lua style dictionary-style table"
+4. Paste in the data and click import. Make sure the format is in "additive lua dictionary-style table"
 
 # Configuring your Language
 Once you've gotten your language made, you then need to tell Bomberman to use it. There are two ways to do this:
