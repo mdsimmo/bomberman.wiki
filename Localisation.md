@@ -9,18 +9,18 @@ To use the translations on bukkit, you must:
 
 1. Export the translation in **"lua table additions"** format. Any other format won't work!
 2. Copy the exported text into a file in the bomberman plugin directory. Any file name is fine, eg frenchlua.txt
-3. Run the command: <code>/bm language fromlua frenchlua.txt french</code> **from the console**. You can call your language whatever you want
-4. Back in Bomberman's plugin folder, a file named "french.lang" should have been created. Open that and make sure it contains all the translations. 
-5. A reload of the server will be needed if you have overwritten a language.
+3. Run the command: <code>/bm language fromlua <lutFilename> <newLanguageName></code> **from the console**. You can call your language whatever you want. Example command: <code>/bm language fromlua frenchlua.txt french</code>
+4. Back in Bomberman's plugin folder, a file named "newLanguageName.lang" (or "french.lang" in the example) should have been created. Open that and make sure it contains all the translations. 
+5. A reload of the server will be needed if you have overwritten an existing language.
 6. You can now delete the lua file (it you want to).
 7. Configure your server's language (see section below)
 
 If you've fully (or mostly) translated bomberman into your own language, then please uploaded to bukkit:
 
-1. Run the command <code>/bm language tolua german germanlua.txt</code> from the console
-2. Open the newly created file (called german.txt in the above example) and copy everything inside it
+1. Run the command <code>/bm language tolua <language> <luaFilename></code> from the console. For example: <code>/bm language tolua french <frenchlua.txt></code>
+2. Open the newly created file called "luaFileName" ("frenchlua.txt" in the example) and copy everything inside it
 3. On bomberman's bukkit's localisation page, go to "import"
-4. Paste in the data and click import. Make sure the format is in "additive lua style dictionary-stlyle table"
+4. Paste in the data and click import. Make sure the format is in "additive lua style dictionary-style table"
 
 # Configuring your Language
 Once you've gotten your language made, you then need to tell Bomberman to use it. There are two ways to do this:
