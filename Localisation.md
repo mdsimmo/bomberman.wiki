@@ -9,7 +9,7 @@ To use the translations on bukkit, you must:
 
 1. Export the translation in **"lua table additions"** format. Any other format won't work!
 2. Copy the exported text into a file in the bomberman plugin directory. Any file name is fine, eg frenchlua.txt
-3. Run the command: <code>/bm language fromlua &lt;luaFilename&gt; <newLanguageName></code>. You can call your language whatever you want. Example command: <code>/bm language fromlua frenchlua.txt french</code>
+3. Run the command: <code>/bm language fromlua &lt;luaFilename&gt; &lt;newLanguageName&gt;</code>. You can call your language whatever you want. Example command: <code>/bm language fromlua frenchlua.txt french</code>
 4. Back in Bomberman's plugin folder, a file named "newLanguageName.lang" (or "french.lang" in the example) should have been created. Open that and make sure it contains all the translations. 
 5. A reload of the server will be needed if you have overwritten an existing language.
 6. You can now delete the lua file (it you want to).
@@ -17,7 +17,7 @@ To use the translations on bukkit, you must:
 
 If you've fully (or mostly) translated bomberman into your own language, then please uploaded to bukkit:
 
-1. Run the command <code>/bm language tolua <language> <luaFilename></code> from the console. For example: <code>/bm language tolua french <frenchlua.txt></code>
+1. Run the command <code>/bm language tolua &lt;language&gt; &lt;luaFilename&gt;</code> from the console. For example: <code>/bm language tolua french &lt;frenchlua.txt&gt;</code>
 2. Open the newly created file called "luaFileName" ("frenchlua.txt" in the example) and copy everything inside it
 3. On bomberman's bukkit's localisation page, go to "import"
 4. Paste in the data and click import. Make sure the format is in "additive lua dictionary-style table"
