@@ -1,8 +1,6 @@
 A list of all commands:
 
-== Bm ==
-
-==== Create ====
+= Create =
 <code>bm game create <game> [bomberman|worldedit|wand] [arena]</code>
 
 Creates a new game named <code>game</code>.
@@ -14,48 +12,65 @@ The second argument changes where to load the arena from:
 
 New arenas may be installed by dropping them into the WorldEdit schematics save folder (typically <code>plugins/WorldEdit/schematics/</code>)
 
-Permission: bomberman.dictator
+Permission: <code>bomberman.dictator</code>
 
-==== Destroy ====
+= Destroy =
 
 <code>bm destroy <game></code>
 
 Destroys a game permanently. Cannot be undone.
 
-Permission: bomberman.dictator
+Permission: <code>bomberman.dictator</code>
 
-==== Join ====
+= Start =
+
+<code>bm start <game></code>
+
+Starts a game
+
+Permission: <code>bomberman.operator</code>
+
+
+= Stop =
+
+<code>bm stop <game></code>
+
+Stops a game running. Kicks all players out. This will normally happen once all players have died
+
+Permission: <code>bomberman.operator</code>
+
+= Join =
 <code>bm join <game></code>
 
 Teleports the player into a spawn point. The contents of the player inventory will be restored when they leave.
 
-Permission: bomberman.player
+Permission: <code>bomberman.player</code>
 
-==== Leave ====
+= Leave =
 
 <code>bm leave</code>
 
 Leave the currently joined game. Returns the spawn inventory to the player.
 
-permission: bomberman.player
+Permission: <code>bomberman.player</code>
 
-==== List ====
+= List =
 
 <code>bm list</code>
 
 Lists all games
 
-Permission: bomberman.observer
+Permission: <code>bomberman.observer</code>
 
-==== Info ====
+= Info =
 
 <code>bm info <game></code>
 
 Displays information about the game
 
-Permission: bomberman.observer
+Permission: <code>bomberman.observer</code>
 
-==== Set ====
+= Set =
 
 <code>bm game set <attribute> <value></code>
 
@@ -70,29 +85,12 @@ Valid attributes are:
 * <code>power</code>: the amount of gunpowder spawned with
 * <code>inventory</code>: the inventory to start with
 
-Permission: bomberman.dictator
+Permission: <code>bomberman.dictator</code>
 
-==== Start ====
-
-<code>bm start <game></code>
-
-Starts a game
-
-Permission: bomberman.operator
-
-
-===== Stop =====
-
-<code>bm stop <game></code>
-
-Stops a game running. Kicks all players out. This will normally happen once all players have died
-
-Permission: bomberman.operator
-
-===== Reload =====
+= Reload =
 
 <code>bm reload <game></code>
 
 Reloads the games configuration file from disk. Also stops the game (if running) and rebils the arena. 
 
-Permission: bomberman.operator
+Permission: <code>bomberman.operator</code>
