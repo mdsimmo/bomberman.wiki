@@ -120,7 +120,7 @@ Formats the contents as a list. Each value will be formatted according to <code>
 
 <code>{title|title|subtitle|fadeInTicks=0|stayTicks=20|fadeOutTicks=0}</code>
 
-Displays the text as a title. Will return an empty string to containing braces.
+Displays the text as a title (large popup text). Will return an empty string to containing braces.
 
 ## Object Types
 
