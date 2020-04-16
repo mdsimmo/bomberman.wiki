@@ -3,7 +3,7 @@
 * [https://dev.bukkit.org/projects/worldedit WorldEdit 7]
 
 === Installation ===
-Installation is simple:
+Install like any other plugin:
 # Download the latest version of bomberman from [http://dev.bukkit.org/bukkit-plugins/bomberman/files/ here]
 # Stop the server
 # Move the downloaded file into the "plugin" directory
