@@ -84,7 +84,7 @@ This is much the same as the pseudo code:
     else
       return default
 ```
-**switch statements must have a default argument**.
+**Switch statements must have a default argument**.
 
 The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1".
 
