@@ -63,8 +63,6 @@ The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html) (
 * <code>tan</code>: tangent
 * <code>tanh</code>: hyperbolic tangent
 * <code>signum</code>: signum (+1 possive, -1 negative, 0 zero)
-* <code>sin(theta)</code>, <code>cos(theta)</code>, <code>tan(theta)</code>: trig functions (in degrees)
-* <code>signum(n)</code>: the sign of n; 1 if positive. -1 if negative. 0 if 0.
 
 #### Constants
 * <code>pi</code>, <code>π</code>: Pi (3.14...)
