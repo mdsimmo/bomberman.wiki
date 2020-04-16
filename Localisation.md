@@ -1,88 +1,75 @@
-Almost all messages and command names in Bomberman are fully customisable to suit whatever language/preferences your sever uses. This page details how to create your own translation.
+Virtually every message and command name in Bomberman is fully customisable to suit whatever language/preferences your server uses.
 
-**Note: Localisation is only possible in v0.1.0 and up**
+All messages are defined in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml). Write any changes in <code>plugin/Bomberman/language.yml</code>
 
-# Grab a pre translated translation
-There are a large amount of phrases in bomberman (384 at the time of writing) so help yourself out by grabbing a pre-translated file. You can find them in bomberman's bukkit's [localisation page](http://dev.bukkit.org/bukkit-plugins/bomberman/localization/) (currently has French and German translations).
+# Message syntax
+Bomberman uses it's own micro language for ease of writing messages.
 
-To use the translations on bukkit, you must:
+Functions can be called as <code>{function|arg1|arg2|...}</code>. All functions will expand into text which can then be used by wrapping functions. It is not possible to define custom functions (yet). Available functions are described below.
 
-1. Export the translation in **"lua table additions"** format. Any other format won't work!
-2. Copy the exported text into a file in the bomberman plugin directory. Any file name is fine, eg frenchlua.txt
-3. Run the command: <code>/bm language fromlua &lt;luaFilename&gt; &lt;newLanguageName&gt;</code>. You can call your language whatever you want. Example command: <code>/bm language fromlua frenchlua.txt french</code>
-4. Back in Bomberman's plugin folder, a file named "newLanguageName.lang" (or "french.lang" in the example) should have been created. Open that and make sure it contains all the translations. 
-5. A reload of the server will be needed if you have overwritten an existing language.
-6. You can now delete the lua file (it you want to).
-7. Configure your server's language (see section below)
+Some messages have additional objects which are accessed exactly like a function. The type of the object defines what arguments can be requested of it. The objects available to each message is defined in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml). The types are defined below.
 
-If you've fully (or mostly) translated bomberman into your own language, then please uploaded to bukkit:
+Everything is case-insensitive.
 
-1. Run the command <code>/bm language tolua &lt;language&gt; &lt;luaFilename&gt;</code> from the console. For example: <code>/bm language tolua french &lt;frenchlua.txt&gt;</code>
-2. Open the newly created file called "luaFileName" ("frenchlua.txt" in the example) and copy everything inside it
-3. On bomberman's bukkit's localisation page, go to "import"
-4. Paste in the data and click import. Make sure the format is in "additive lua dictionary-style table"
+Use <code>\\</code> to escape special characters. Note, yaml also uses <code>\\</code> as an escape character, so you need to use <code>\\\\</code> to get a single <code>\\</code>
 
-# Configuring your Language
-Once you've gotten your language made, you then need to tell Bomberman to use it. There are two ways to do this:
-
-## For a single player
-
-1. In the game, run <code>/bm language set &lt;language&gt;</code>
-
-This will set the language for the player that ran the command. The setting will be lost when the server reloads. Any player can change their own language whenever they want.
-
-## For the entire server
-
-1. Open up Bomberman's config folder (located at "plugins/Bomberman/config.yml")
-2. Find the property "language-default" (it's generally at the end of the file)
-3. Set the value to your language (e.g. 'french' in the above example)
-
-# Make your own language
-Bomberman tries to make writing new languages as easy as possible. The rest of this document shows how to make your own language. It is often helpful to start with the full English file provided [here](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.lang). You can also have the file auto generate by running the command: <code>/bm language newlang &lt;language&gt;</code>. Once you've finished translating, please help others out by uploading your localisation file (see the "Grab a pre translated translation" section above).
-
-## File structure
-To create a translation, create a new text file in the /plugins/bomberman/ directory. For Bomberman to find the file, the file needs to end in ".lang". The language's name will be whatever precedes ".lang". For instance, "french.lang" will be called "french". 
-
-Language files use a [YAML syntax](http://en.wikipedia.org/wiki/YAML). Here is a segment of a French translation:
-
-    player:
-        busy: Vous êtes déjà faire quelque chose dans le jeu {game}
-    editmode:
-        builddenied: Vous ne pouvez pas construire à l'extérieur en mode édition
-    destroydenied: Vous ne pouvez pas détruire les blocs extérieurs en mode d'édition
-    game-play:
-        teleport-denied: '{RED|Vous ne pouvez pas téléporter tout partie d''un jeu}'
-
-If you don't want to translate the entire language file, you can specify the language that should be used when ever an entry is missing. To do this, add "language-default" to the file. You can even chain several languages together if you want to; but beware of circular loops: never state the backup language to be itself! 
-
-"English" is the language that is built into bomberman code. If you wish to override some of the messages, you can create an "english.lang" file and override the built-in messages. Note: If you do this, do NOT put "english" as the backup language as it would cause a circular loop. 
-
-## Message syntax
-Bomberman uses it's own little syntax for ease of writing messages.
+## Functions
 
 ### Colors
 Messages can be colored like so:
 
-    {Green|My message is {Blue|multi} color}
+    My message is {Green|colored in {blue|{bold|many} different} colors}.
 
-You can also apply formatting codes like so:
+The color values must match to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
 
-    {Green|{Bold|I'm big and green!}}
-
-Note that this is much better than using the [Minecraft formatting codes](http://minecraft.gamepedia.com/Formatting_codes) as it starts and ends colors and formats in the right places. Minecraft color codes also reset format codes; the Bomberman color scheme will ensure that everything inside the braces is what you said it is. Also, messages embedded into other messages will be formatted correctly. The color values must match (case insensitively) to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
-
-If you have an outer message that is formatting an inner message in an undesired color/style, then you can use the reset code. This will remove all traces of the outer formatting for the duration of the brace. For example:
-
-    {Green|{Bold|Blue and ugly - {reset|No formatting here}}} 
+Note that this is much better than using the [Minecraft formatting codes](http://minecraft.gamepedia.com/Formatting_codes) as it starts and ends colors and formats in the right places. Also, messages embedded into other messages will be formatted correctly.
 
 ### Equations
-Equations are easy to implement. The syntax is as follows:
+Math can be performed using
 
     {=|equation}
 
-The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html), so anything that it understands the equation parser will understand - which is most basic operations/functions. Bomberman has also added the "sign(n)" function (which returns -1, 0 or 1 for negative, 0 or positive numbers respectively).
+Example: <code>5+6*sin(90)={=|5+6*sin(90)}</code> will display as <code>5+6=5</code>
 
-For example: <code>5+6={=|5+6}</code> will display as <code>5+6=11</code>
+Standard operator precedence is applied
+
+The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html) (they get all the credit here).
+
+#### Operators
+* <code>+</code>: plus
+* <code>-</code>: minus
+* <code>*</code>: Multiply
+* <code>/</code>: divide
+* <code>^</code>: exponential
+* <code>%</code>: modulo
+
+#### Functions
+* <code>abs</code>: absolute value
+* <code>acos</code>: arc cosine
+* <code>asin</code>: arc sine
+* <code>atan</code>: arc tangent
+* <code>cbrt</code>: cubic root
+* <code>ceil</code>: nearest upper integer
+* <code>cos</code>: cosine
+* <code>cosh</code>: hyperbolic cosine
+* <code>exp</code>: exponetial (e^x)
+* <code>floor</code>: nearest lower integer
+* <code>log</code>: logarithm (base e)
+* <code>log10</code>: logarithm (base 10)
+* <code>log2</code>: logarithm (base 2)
+* <code>sin</code>: sine
+* <code>sinh</code>: hyperbolic sine
+* <code>sqrt</code>: square root
+* <code>tan</code>: tangent
+* <code>tanh</code>: hyperbolic tangent
+* <code>signum</code>: signum (+1 possive, -1 negative, 0 zero)
+* <code>sin(theta)</code>, <code>cos(theta)</code>, <code>tan(theta)</code>: trig functions (in degrees)
+* <code>signum(n)</code>: the sign of n; 1 if positive. -1 if negative. 0 if 0.
+
+#### Constants
+* <code>pi</code>, <code>π</code>: Pi (3.14...)
+* <code>e</code>: Eulers number (2.718...)
+* <code>φ</code>: Golden ratio (1.618...)
 
 ### Switch clause
 The switch statement can be used similar to a large if statement. It's syntax is:
@@ -99,76 +86,90 @@ This is much the same as the pseudo code:
     else
       return default
 ```
-The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1" (this is a flaw which will get fixed in a future update). Also, **switch statements must have a default argument**.
+**switch statements must have a default argument**.
+
+The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1".
 
 Sometimes, multiple values should have the same result. This can be done by adding a comma between the test values. eg:
 
    {switch|1|0|zero|1,2|I will get chosen|default}
 
+### Raw
 
-### Arguments
+<code>{raw}</code>
+
+All messages will by default be wrapped in <code>format.message</code>. Use <code>{raw}</code> to stop this behavior.
+
+### Heading
+
+<code>{heading|title}</code>
+
+Formats the contents as a header. The header format is defined by <code>format.header</code>
+
+### Map
+
+<code>{map|key1|value1|key2|value2|...}</code>
+
+Formats the contents as a Key-Value set. Each key,value pair will be formatted according to <code>format.map</code>
+
+### List
+
+<code>{list|value1|value2|...}</code>
+
+Formats the contents as a list. Each value will be formatted according to <code>format.map</code>
+
+### Title
+
+<code>{title|title|subtitle|fadeInTicks=0|stayTicks=20|fadeOutTicks=0}</code>
+
+## Object Types
+
 Many of the messages will have arguments passed to them. A message can use that argument like so:
 
     The value of 'value' is: {value}
 
 "{value}" will then be replaced with whatever "value" was. 
 
-Some arguments (see below) take sub arguments which can be specified with the '|' symbol:
+Some arguments take sub arguments which can be specified with the '|' symbol:
 
     The game has {game|players} players
 
 You can also chain arguments together if the returned value takes further arguments
 
-   The game is {game|arena|ysize} blocks tall
+   The game is {game|schema|ysize} blocks tall
 
-Furthermore: arguments can be used in equations and colors:
+Arguments can be used in functions:
 
-   The volume of {arena} is {Green|{=|{arena|xsize}\*{arena|ysize}\*{arena|zsize}} blocks}
-
-Note: only arguments that return a number are allowed in equations.
+```
+   The volume of {arena} is {Green|{=|{arena|xsize}*{arena|ysize}*{arena|zsize}} blocks}
+```
 
 #### Sub argument lookup chart
-
- Argument    |   Sub-args
--------------|------------------------
-   game      | _none_: same as _name_
-             | name: the game's name
-             | arena: the game's arena
-             | players: the amount of players currently joined
-             | minplayers: the minimum amount of players
-             | maxplayers: the maximum amount of players
-             | power: the amount of power a player starts with
-             | bombs: the amount of tnt a player starts with
-             | lives: the amount of lives a player starts with
-             | fare: the game's entry fare
-             | prize: the game's prize
-             | haspot: 'true' if the prize is a pot. 'false' otherwise
-             | timeout: how long the game runs before timeout
-             | suddendeath: how long the game runs before suddendeath
-             | x,y,z: the x.y.z location of the game
-             | state: the state the game is in. One of: "playing", "waiting", "starting", "ending".
-  arena      | _none_: same as name
-             | name: the area's name
-             | (x,y,z)size: the size in the x,y and z directions
-  command    | _none_: same as name
-             | name: the name of the command
-             | path: the full path of the command (without leading slash)
-             | usage: the commands usage
-             | description: the commands description
- player      | _none_: same as _name_
-             | name: the player's name
-             | lives: the player's current lives left (if in a game)
-             | bombs: the player's current bombs (if in a game)
-             | power: the player's current power (if in a game)
-             | handicap: the player's handicap level (if in a game)
- payment     | _none_: a basic description of the payment
-             | ptype: The payment type. One of nothing, item, pot, economy or xp
-             | amount: the size of the payment (not included on nothing and pot types)
-             | type: the item material (only for item type)
- block       | _none_: same as material
-             | material: the block's material
-             | x,y,z: the block's x,y and z co-ordinates
-
-## Default/english lang file
-
-The default English language file has been moved to the [resource folder](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.lang). You can auto generate the English file by running <code>/bm language newlang &lt;language&gt;</code>
+| Argument    |   Sub-args
+|-------------|------------------------
+| game        | _none_: same as `name`
+|             | `name`: the game's name
+|             | `schema`: the game's schematic's name
+|             | `players`: the amount of players currently joined
+|             | `spawns`: a list of spawn points
+|             | `power`: the amount of power a player starts with
+|             | `bombs`: the amount of tnt a player starts with
+|             | `lives`: the amount of lives a player starts with
+|             | `<x,y,z>`: the x.y.z location of the game
+|             | `running`: has the game started. Either `true` or `false`
+| arena       | _none_: same as `name`
+|             | `name`: the area's name
+|             | `<x,y,z>size`: the size in the x,y and z directions
+| command     | _none_: same as `name`
+|             | `name`: the name of the command
+|             | `path`: the full path of the command (without leading slash)
+|             | `usage`: the commands usage
+|             | `description`: the commands description
+| player      | _none_: same as `name`
+|             | `name`: the player's name
+|             | `lives`: the player's current lives left
+|             | `bombs`: the player's current bombs
+|             | `power`: the player's current power
+| block       | `_none_`: same as type
+|             | `type`: the block's type namespace (e.g `minecrat:dirt`)
+|             | `<x,y,z>`: the block's x,y and z co-ordinates
