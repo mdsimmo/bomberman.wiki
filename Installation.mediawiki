@@ -1,7 +1,6 @@
 === Dependencies ===
-Bomberman is made for Bukkit 1.7.9-R0.2. However, it should be compatable with any 1.7 versions.
-
-Bomberman has no dependencies on other plugins, however, there may be issues using it with anti-griefing mods that stop or alter fire or TNT behaviour. TNT never explodes in the game, so anti-tnt explosion mods should not effect game play.
+* [https://bukkit.org/ Bukkit 1.15]
+* [https://dev.bukkit.org/projects/worldedit WorldEdit 7]
 
 === Installation ===
 Installation is simple:
@@ -9,4 +8,4 @@ Installation is simple:
 # Stop the server
 # Move the downloaded file into the "plugin" directory
 # Start the server
-# Start playing
+# [[Quick Start|Start playing]]
