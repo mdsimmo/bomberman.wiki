@@ -1,0 +1,14 @@
+=== Prerequisites ===
+* [https://worldedit.enginehub.org/en/latest/install](Install WorldEdit)
+* [[Installation|Install Bomberman]]
+
+=== Starting the game ===
+# <code>/bm create mygame</code>
+# <code>/bm game join mygame</code>
+# Get your friends to type the previous command too.
+# <code>/bm start mygame</code>
+# Enjoy
+
+=== Items ===
+* TNT: place to blow stuff up
+* Gun Powder: explosion size is proportional to the quantity of gun powder held
