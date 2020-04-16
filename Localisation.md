@@ -122,6 +122,8 @@ Formats the contents as a list. Each value will be formatted according to <code>
 
 <code>{title|title|subtitle|fadeInTicks=0|stayTicks=20|fadeOutTicks=0}</code>
 
+Displays the text as a title. Will return an empty string to containing braces.
+
 ## Object Types
 
 Many of the messages will have arguments passed to them. A message can use that argument like so:
@@ -170,6 +172,9 @@ Arguments can be used in functions:
 |             | `lives`: the player's current lives left
 |             | `bombs`: the player's current bombs
 |             | `power`: the player's current power
-| block       | `_none_`: same as type
+| item        | _none_: same as type
 |             | `type`: the block's type namespace (e.g `minecrat:dirt`)
-|             | `<x,y,z>`: the block's x,y and z co-ordinates
+|             | `qty`: the amount of item
+| list        | _none_: same as `foreach|{item}|, `
+|             | `foreach`: for every element in the list, arg2 is expanded with the element stored in `{item}`. arg3 is appended between each expansion
+|             | `length`: the size of the list
