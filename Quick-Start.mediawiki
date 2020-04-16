@@ -1,5 +1,5 @@
 === Prerequisites ===
-* [https://worldedit.enginehub.org/en/latest/install|Install WorldEdit]
+* [https://worldedit.enginehub.org/en/latest/install Install WorldEdit]
 * [[Installation|Install Bomberman]]
 
 === Starting the game ===
