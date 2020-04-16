@@ -12,6 +12,8 @@ The second argument changes where to load the arena from:
 
 New arenas may be installed by dropping them into the WorldEdit schematics save folder (typically <code>plugins/WorldEdit/schematics/</code>)
 
+Also see [[Arenas]] for arena requirements
+
 Permission: <code>bomberman.dictator</code>
 
 = Destroy =
