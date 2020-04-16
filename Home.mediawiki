@@ -4,3 +4,4 @@ Welcome to the Bomberman wiki!
 * [[Installation]]
 * [[Commands]]
 * [[Schematics]]
+* [[Localisation]]
