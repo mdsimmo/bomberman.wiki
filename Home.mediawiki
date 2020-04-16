@@ -1,5 +1,3 @@
-Welcome to the Bomberman wiki!
-
 * [[Quick Start]]
 * [[Installation]]
 * [[Commands]]
