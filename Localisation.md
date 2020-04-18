@@ -29,7 +29,7 @@ Math can be performed using
 
     {=|equation}
 
-Example: <code>5+6*sin(90)={=|5+6*sin(90)}</code> will display as <code>5+6=5</code>
+Example: <code>5+6*sin(90)={=|5+6*sin(90)}</code> will display as <code>5+6*sin(90)=11</code>
 
 Standard operator precedence is applied
 
