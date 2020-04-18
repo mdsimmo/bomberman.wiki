@@ -1,5 +1,5 @@
 === Dependencies ===
-* [https://bukkit.org/ Bukkit 1.15]
+* [https://bukkit.org/ Bukkit 1.13+]
 * [https://dev.bukkit.org/projects/worldedit WorldEdit 7]
 
 === Installation ===
