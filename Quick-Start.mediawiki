@@ -1,6 +1,13 @@
-=== Prerequisites ===
-* [https://worldedit.enginehub.org/en/latest/install Install WorldEdit]
-* [[Installation|Install Bomberman]]
+=== Dependencies ===
+* [https://bukkit.org/ Bukkit 1.15]
+* [https://dev.bukkit.org/projects/worldedit WorldEdit 7]
+
+=== Installation ===
+Install like any other plugin:
+# Download the [http://dev.bukkit.org/bukkit-plugins/bomberman/files/ latest bomberman]
+# Stop the server
+# Move the downloaded file into the "plugin" directory
+# Start the server
 
 === Starting the game ===
 # <code>/bm create mygame</code>
