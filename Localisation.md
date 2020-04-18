@@ -70,27 +70,29 @@ The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html) (
 * <code>φ</code>: Golden ratio (1.618...)
 
 ### Switch clause
-The switch statement can be used similar to a large if statement. It's syntax is:
+The switch statement can be used similar to a if-else tree. It's syntax is:
 
     {switch|value|test1|result1|...|testn|resultn|default}
 
-This is much the same as the pseudo code:
+This is the same as the pseudo code:
 ```
     if value == test1:
       return result1
     ...
     elsif value == testn:
       return resultn
-    else
+    else if has_default
       return default
+    else
+      return ""
 ```
-**Switch statements must have a default argument**.
-
-The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1".
 
 Sometimes, multiple values should have the same result. This can be done by adding a comma between the test values. eg:
 
    {switch|1|0|zero|1,2|I will get chosen|default}
+
+
+The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1". It also compares color formats. Use <code>{=|...}</code> to manipulate the strings to numbers.
 
 ### Raw
 
@@ -98,29 +100,15 @@ Sometimes, multiple values should have the same result. This can be done by addi
 
 All messages will by default be wrapped in <code>format.message</code>. Use <code>{raw}</code> to stop this behavior.
 
-### Heading
-
-<code>{heading|title}</code>
-
-Formats the contents as a header. The header format is defined by <code>format.header</code>
-
-### Map
-
-<code>{map|key1|value1|key2|value2|...}</code>
-
-Formats the contents as a Key-Value set. Each key,value pair will be formatted according to <code>format.map</code>
-
-### List
-
-<code>{list|value1|value2|...}</code>
-
-Formats the contents as a list. Each value will be formatted according to <code>format.map</code>
-
 ### Title
 
 <code>{title|title|subtitle|fadeInTicks=0|stayTicks=20|fadeOutTicks=0}</code>
 
-Displays the text as a title (large popup text). Will return an empty string to containing braces.
+### Custom format
+
+<code>{c|path|arg0|arg1|...}</code>
+
+Evaluates the path with the give arguments. The astute observer will notice that in combination with <code>{=|...}</code>, messages can be really complex code
 
 ## Object Types
 
