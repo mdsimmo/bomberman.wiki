@@ -44,6 +44,8 @@ In order of precedence:
 * <code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&gt;</code>: Greater/Less than
 * <code>==</code>, <code>!=</code>: Equals, Not Equal
 
+Binary operators treat any non-zero number as true
+
 #### Functions
 * <code>abs</code>: absolute value
 * <code>acos</code>: arc cosine
