@@ -60,6 +60,7 @@ Binary operators treat any non-zero number as true
 * <code>log</code>: logarithm (base e)
 * <code>log10</code>: logarithm (base 10)
 * <code>log2</code>: logarithm (base 2)
+* <code>round</code>: round (0.5 goes to +inf)
 * <code>sin</code>: sine
 * <code>sinh</code>: hyperbolic sine
 * <code>sqrt</code>: square root
