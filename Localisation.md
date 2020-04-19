@@ -225,6 +225,29 @@ Arguments can be used in functions:
 | item        | _none_: same as type
 |             | `type`: the block's type namespace (e.g `minecrat:dirt`)
 |             | `qty`: the amount of item
-| list        | _none_: same as `foreach|{item}|, `
-|             | `foreach`: for every element in the list, arg2 is expanded with the element stored in `{item}`. arg3 is appended between each expansion
+| list        | _none_: same as `{list|foreach|format.list| }`
+|             | `foreach`: see below
 |             | `length`: the size of the list
+
+#### List Foreach
+
+`{list|foreach|path='format.list'|separator=' '}`
+
+Expands the list by expanding the message in `path` with the item as `arg0` and the zero based index as `arg1`. Between each expansion, separator is concatenated.
+
+For example:
+
+If in `messages.txt` we define:
+
+```
+my:
+  path: ({arg1}: {arg0})
+```
+
+Then, if `{list}` is a List object containing `["One", "Two", "Three"]`, then
+
+`[{list|foreach|my.path|, }]`
+
+will return
+
+`[(0: One), (1: Two), (2: Three)]`
