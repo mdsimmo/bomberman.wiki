@@ -1,24 +1,24 @@
 Virtually every message and command name in Bomberman is fully customisable to suit whatever language/preferences your server uses.
 
-All messages are defined in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml). Write any changes in <code>plugin/Bomberman/language.yml</code>
+Write any changes in <code>plugin/Bomberman/messages.yml</code>. All default messages are defined in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml). 
 
 # Message syntax
 Bomberman uses it's own micro language for ease of writing messages.
 
-Functions can be called as <code>{function|arg1|arg2|...}</code>. All functions will expand into text which can then be used by wrapping functions. It is not possible to define custom functions (yet). Available functions are described below.
+Functions can be called as <code>{#function|arg0|arg1|...}</code>. All functions will expand into text which can then be used by wrapping functions. Custom functions are possible through [`{#|...}`](#custom-functions). Available builtin functions are described below.
 
-Some messages have additional objects which are accessed exactly like a function. The type of the object defines what arguments can be requested of it. The objects available to each message is defined in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml). The types are defined below.
+Some messages have additional objects which are accessed as <code>{object|modifier...}</code>. The type of the object defines what arguments can be requested of it. The objects available to each message is defined in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml). The types are defined below.
 
 Everything is case-insensitive.
 
-Use <code>\\</code> to escape special characters. Note, yaml also uses <code>\\</code> as an escape character, so you need to use <code>\\\\</code> to get a single <code>\\</code>
+Use <code>\\</code> to escape special characters. Note, yaml also uses <code>\\</code> as an escape character when quoted with <code>"</code>, so you need to use <code>\\\\</code> to get a single <code>\\</code>
 
 ## Functions
 
 ### Colors
 Messages can be colored like so:
 
-    My message is {Green|colored in {blue|{bold|many} different} colors}.
+    My message is {#Green|colored in {blue|{bold|many} different} colors}.
 
 The color values must match to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
 
@@ -36,12 +36,13 @@ Standard operator precedence is applied
 The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html) (they get all the credit here).
 
 #### Operators
-* <code>+</code>: plus
-* <code>-</code>: minus
-* <code>*</code>: Multiply
-* <code>/</code>: divide
+In order of precedence:
 * <code>^</code>: exponential
-* <code>%</code>: modulo
+* <code>+</code>, <code>-</code>, <code>!</code>: Unary plus, Unary minus, Not
+* <code>+</code>, <code>-</code>: Plus, Minus
+* <code>*</code>, <code>/</code>, <code>%</code>: Multiply, Divide, Modulo
+* <code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&gt;</code>: Greater/Less than
+* <code>==</code>, <code>!=</code>: Equals, Not Equal
 
 #### Functions
 * <code>abs</code>: absolute value
@@ -72,7 +73,7 @@ The equation parser uses [exp4j](http://projects.congrace.de/exp4j/index.html) (
 ### Switch clause
 The switch statement can be used similar to a if-else tree. It's syntax is:
 
-    {switch|value|test1|result1|...|testn|resultn|default}
+    {#switch|value|test1|result1|...|testn|resultn|default}
 
 This is the same as the pseudo code:
 ```
@@ -87,32 +88,92 @@ This is the same as the pseudo code:
       return ""
 ```
 
-Sometimes, multiple values should have the same result. This can be done by adding a comma between the test values. eg:
-
-   {switch|1|0|zero|1,2|I will get chosen|default}
-
-
 The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1". It also compares color formats. Use <code>{=|...}</code> to manipulate the strings to numbers.
 
 ### Raw
 
-<code>{raw}</code>
+<code>{#raw}</code>
 
 All messages will by default be wrapped in <code>format.message</code>. Use <code>{raw}</code> to stop this behavior.
 
 ### Title
 
-<code>{title|title|subtitle|fadeInTicks=0|stayTicks=20|fadeOutTicks=0}</code>
+<code>{#title|title|subtitle|fadeInTicks=0|stayTicks=20|fadeOutTicks=0}</code>
 
-### Custom format
+Displays the messages as a title popup.
 
-<code>{c|path|arg0|arg1|...}</code>
+If this function used inside a separate message, the function will expand to an empty string. Both the content in the title and the outer message will be sent to the player. It is possible to have an optional title displayed with `{#switch|...}`
 
-Evaluates the path with the give arguments. The astute observer will notice that in combination with <code>{=|...}</code>, messages can be really complex code
+### Regex
+
+<code>{#regex|text|pattern|replace}</code>
+
+Runs a regex over the text. Regular expressions are (Java style)[https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html]
+
+### Sub
+
+`{#sub|text|start|[length]}`
+
+Gets a sub string of text.
+
+If start is positive (or zero), defines zero based start index of the first character to be returned. 
+
+`{#sub|icecream|3}` returns `cream`
+
+If start is negative, specifies the number of characters to  return from the end of the string
+
+`{#sub|icecream|-3}` returns `eam`
+
+If length is present and possitive, defines how many characters past the start position to return
+
+`{#sub|icecream|3|2}` returns `cr`
+`{#sub|icecream|-3|2}` returns `ea`
+
+If length is present and negative, defines how many characters before the end of the string to cut off
+
+`{#sub|icecream|3|-2}` returns `cre`
+`{#sub|icecream|-3|-2}` returns `e`
+
+It is safe to exceed the bounds of the text
+`{#sub|icecream|10}` returns ``
+`{#sub|icecream|3|7}` returns `cream`
+`{#sub|icecream|3|-7}` returns ``
+
+### Pad Left
+
+`{#padl|text|length|padding=' '}`
+
+Left pads a string to a specific size with given characters (defaults to spaces)
+
+`{#padl|7|3|0}` returns `007`
+
+If padding is multiple characters, then it will be applied repeating until the length is reached.
+
+`{#padl|ab|7|xyz}` returns `xyzxyab`
+
+If the text is longer that the length, than the entire text is returned
+
+`{#padl|longtext|3}` returns `longtext`
+
+### Pad Right
+
+`{#padr|text|length|padding=' '}`
+
+Same as `#padl`, but pads on the right side.
+
+### Custom Functions
+
+<code>{#|path|arg0|arg1|...}</code>
+
+Evaluates the path with the give arguments. Generally used to define new format styles - it is used in-game to define map, list and heading styles. 
+
+The astute observer will notice that in combination with <code>{=|...}</code>, and `{#sub|...}` messages can be really complex code. Recursion is permitted, however, it will quickly fill up the stack (will maybe improve this a latter version). I think messages are turing complete.
 
 ## Object Types
 
-Many of the messages will have arguments passed to them. A message can use that argument like so:
+Many of the messages will have arguments passed to them. The arguments passed to each message are stated in (english.yml)[https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml]
+
+A message can use that argument like so:
 
     The value of 'value' is: {value}
 
