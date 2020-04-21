@@ -1,18 +1,22 @@
 A list of all commands:
 
 = Create =
-<code>bm game create <game> [bomberman|worldedit|wand] [arena]</code>
+<code>bm game create <game> [-p=<we|bm>] [-f=<file>] [-a] [-v] [arena]</code>
 
-Creates a new game named <code>game</code>.
+Creates a new game named <code>game</code>. Without any flags, the structure will use the currently selected region.
 
-The second argument changes where to load the arena from:
-* <code>bomberman</code>: use a builtin schematic (saved in <code>plugins/Bomberman/schematics/builtin/</code>)
-* <code>worldedit</code>: use a schematic saved by WorldEdit (saved in <code>plugins/WorldEdit/schematics/</code>)
-* <code>wand</code>: create the arena from the current selection (use wooden axe to select)
+Flags:
+* -p: What plugin to load the schematic from (bm or we for bomberman or WorldEdit respectively)
+* -f: What schematic to load
+* -a: the skip air blocks
+* -v: convert structure void blocks to air
+
+Bomberman schematics are saved in <code>plugins/Bomberman/schematics/builtin/</code>
+WorldEdit schematics are saved in <code>plugins/WorldEdit/schematics/</code>
 
 New arenas may be installed by dropping them into the WorldEdit schematics save folder (typically <code>plugins/WorldEdit/schematics/</code>)
 
-Also see [[Arenas]] for arena requirements
+Also see [[Schematics]] for arena requirements
 
 Permission: <code>bomberman.dictator</code>
 
@@ -26,9 +30,12 @@ Permission: <code>bomberman.dictator</code>
 
 = Start =
 
-<code>bm start <game></code>
+<code>bm start <game> [-d=<delay>]</code>
 
 Starts a game
+
+Flags:
+* -d: set the count down delay time in seconds
 
 Permission: <code>bomberman.operator</code>
 
