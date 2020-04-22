@@ -10,7 +10,7 @@ Install like any other plugin:
 # Start the server
 
 === Starting the game ===
-# <code>/bm create mygame</code>
+# <code>/bm create mygame -p=bm</code>
 # <code>/bm game join mygame</code>
 # Get your friends to type the previous command too.
 # <code>/bm start mygame</code>
