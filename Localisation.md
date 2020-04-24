@@ -222,8 +222,12 @@ Arguments can be used in functions:
 | command     | _none_: same as `name`
 |             | `name`: the name of the command
 |             | `path`: the full path of the command (without leading slash)
+|             | `children`: (group commands only!) A list of child commands
 |             | `usage`: the commands usage
 |             | `description`: the commands description
+|             | `extra`: extra information about the command (if any)
+|             | `example`: an example (if any)
+|             | `flags`: List of flags. Each flag has `name`, `ext` (extension assignment) and `description`
 | player      | _none_: same as `name`
 |             | `name`: the player's name
 |             | `exec`: executes the next argument as the player. Always returns an empty string.
