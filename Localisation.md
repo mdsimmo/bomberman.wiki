@@ -107,6 +107,12 @@ Displays the messages as a title popup.
 
 If this function used inside a separate message, the function will expand to an empty string. Both the content in the title and the outer message will be sent to the player. It is possible to have an optional title displayed with `{#switch|...}`
 
+### Execute
+
+<code>{#exec|command}</code>
+
+Runs the command as the console. Returns an empty string.
+
 ### Regex
 
 <code>{#regex|text|pattern|replace}</code>
@@ -202,12 +208,13 @@ Arguments can be used in functions:
 | game        | _none_: same as `name`
 |             | `name`: the game's name
 |             | `schema`: the game's schematic's name
-|             | `players`: the amount of players currently joined
-|             | `spawns`: a list of spawn points
+|             | `players`: a list of players currently joined
+|             | `spawns`: a list of spawn points. (each spawn point has `x`,`y`,`z`,`world`)
 |             | `power`: the amount of power a player starts with
 |             | `bombs`: the amount of tnt a player starts with
 |             | `lives`: the amount of lives a player starts with
 |             | `<x,y,z>`: the x.y.z location of the game
+|             | `world`: the world name the game is in
 |             | `running`: has the game started. Either `true` or `false`
 | arena       | _none_: same as `name`
 |             | `name`: the area's name
@@ -219,13 +226,12 @@ Arguments can be used in functions:
 |             | `description`: the commands description
 | player      | _none_: same as `name`
 |             | `name`: the player's name
-|             | `lives`: the player's current lives left
-|             | `bombs`: the player's current bombs
-|             | `power`: the player's current power
+|             | `exec`: executes the next argument as the player. Always returns an empty string.
+|             | `msg`: sends the next argument to the player. Returns an empty string
 | item        | _none_: same as type
 |             | `type`: the block's type namespace (e.g `minecrat:dirt`)
 |             | `qty`: the amount of item
-| list        | _none_: same as `{list|foreach|format.list| }`
+| list        | _none_: same as `length`
 |             | `foreach`: see below
 |             | `length`: the size of the list
 
