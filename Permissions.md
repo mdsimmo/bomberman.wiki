@@ -7,14 +7,14 @@
 
 ## Group Permissions
 
-* `bomberman.player`
+* `bomberman.player` (default: allow)
   * `bomberan.join`
   * `bomberan.leave`
-* `bomberman.operator`:
+* `bomberman.operator`: (default: ops)
   * `bomberman.start`
   * `bomberman.stop`
   * `bomberman.reload`
-* `bomberman.dictator`
+* `bomberman.dictator` (default: ops)
   * `bomberman.create`
   * `bomberman.destroy`
   * `bomberman.configure`
