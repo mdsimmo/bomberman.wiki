@@ -32,4 +32,4 @@
 * `bomberman.*`: 
   * Everything
 
-Note: The higher level groups do NOT include the lower level groups (e.g granting `bomerman.dictator` does not grant `bomberman.player`)
+Note: The higher level groups do NOT include the lower level groups (e.g granting `bomberman.dictator` does not grant `bomberman.player`)
