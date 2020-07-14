@@ -176,13 +176,13 @@ Same as `#padl`, but pads on the right side.
 
 <code>{#|path|arg0|arg1|...}</code>
 
-Evaluates the path with the give arguments. Generally used to define new format styles - it is used in-game to define map, list and heading styles. 
+Evaluates the path with the given arguments. Generally used to define new format styles - it is used in-game to define map, list and heading styles. 
 
-The astute observer will notice that in combination with <code>{=|...}</code>, and `{#sub|...}` messages can be really complex code. Recursion is permitted, however, it will quickly fill up the stack (will maybe improve this a latter version). I think messages are turing complete.
+The astute observer will notice that in combination with <code>{=|...}</code>, and `{#sub|...}` messages can be really complex code. Recursion is permitted, however, it will quickly fill up the stack (will maybe improve this a latter version). I think messages are Turing complete.
 
 ## Object Types
 
-Many of the messages will have arguments passed to them. The arguments passed to each message are stated in (english.yml)[https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml]
+Many of the messages will have arguments passed to them. The arguments passed to each message are stated in [english.yml](https://github.com/mdsimmo/Bomberman/blob/master/src/main/resources/english.yml)
 
 A message can use that argument like so:
 
