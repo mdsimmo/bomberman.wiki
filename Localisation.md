@@ -196,13 +196,11 @@ Some arguments take sub arguments which can be specified with the '|' symbol:
 
 You can also chain arguments together if the returned value takes further arguments
 
-   The game is {game|schema|ysize} blocks tall
+    The game is {game|schema|ysize} blocks tall
 
 Arguments can be used in functions:
 
-```
-   The volume of {arena} is {Green|{=|{arena|xsize}*{arena|ysize}*{arena|zsize}} blocks}
-```
+    The volume of {arena} is {Green|{=|{arena|xsize}*{arena|ysize}*{arena|zsize}} blocks}
 
 #### Sub argument lookup chart
 | Argument    |   Sub-args
