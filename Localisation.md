@@ -68,6 +68,8 @@ Binary operators treat any non-zero number as true
 * <code>tanh</code>: hyperbolic tangent
 * <code>signum</code>: signum (+1 possive, -1 negative, 0 zero)
 
+Angles are in degrees
+
 #### Constants
 * <code>pi</code>, <code>π</code>: Pi (3.14...)
 * <code>e</code>: Eulers number (2.718...)
@@ -83,7 +85,7 @@ This is the same as the pseudo code:
     if value == test1:
       return result1
     ...
-    elsif value == testn:
+    else if value == testn:
       return resultn
     else if has_default
       return default
@@ -91,13 +93,13 @@ This is the same as the pseudo code:
       return ""
 ```
 
-The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1". It also compares color formats. Use <code>{=|...}</code> to manipulate the strings to numbers.
+The comparison is a string comparison, so, "10.0" is **not** equal to "10" or "1e1". It also compares color formats. Use <code>{=|...}</code> to manipulate the strings to numbers (e.g `{#switch|{#=|10.0}|{=|1e1}|same|different}` will produce `same`)
 
 ### Raw
 
 <code>{#raw}</code>
 
-All messages will by default be wrapped in <code>format.message</code>. Use <code>{raw}</code> to stop this behavior.
+All messages will by default be wrapped in <code>format.message</code>. Use <code>{#raw}</code> to stop this behavior.
 
 ### Title
 
@@ -111,7 +113,7 @@ If this function used inside a separate message, the function will expand to an 
 
 <code>{#exec|command}</code>
 
-Runs the command as the console. Returns an empty string.
+Runs the command as the console. Returns an empty string. If `{#exec|...}` is inside `{#switch|...}`, then the command will only be executed if the selected switch block is chosen.
 
 ### Regex
 
