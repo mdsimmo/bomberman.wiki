@@ -16,7 +16,7 @@ WorldEdit schematics are saved in <code>plugins/WorldEdit/schematics/</code>
 
 New arenas may be installed by dropping them into the WorldEdit schematics save folder (typically <code>plugins/WorldEdit/schematics/</code>)
 
-Also see [[Schematics]] for arena requirements
+Also see [[Schematics]] for arena requirements.
 
 = Destroy =
 
@@ -37,7 +37,7 @@ Flags:
 
 <code>bm stop <game></code>
 
-Stops a game running. Kicks all players out. This will normally happen once all players have died
+Stops a game running. Kicks all players out. This will normally happen once all players have died.
 
 = Join =
 <code>bm join <game></code>
@@ -54,19 +54,19 @@ Leave the currently joined game. Returns the spawn inventory to the player.
 
 <code>bm list</code>
 
-Lists all games
+Lists all games.
 
 = Info =
 
 <code>bm info <game></code>
 
-Displays information about the game
+Displays information about the game.
 
 = Configure =
 
 <code>bm configure <game></code>
 
-Opens a interface that allows editing of all game settings
+Opens a interface that allows editing of all game settings.
 
 = Reload =
 
