@@ -2,13 +2,13 @@ A schematic is a copy of a structure. Bomberman schematics are the exact same as
 
 Every game is defined by one Schematic. Whenever a game is stopped, the entire schematic is rebuilt. As such, it is recommended to not build your Bomberman schematics too big or else it might cause lag. 
 
-Bomberman ships with one builtin schematic called "purple" (more might be added latter). To use the default schematic, run <code>/bm create <game> bomberman purple</code>
+Bomberman ships with one builtin schematic called "purple" (more might be added latter). To use the default schematic, run <code>/bm create <game> -p=bm -f=purple</code>
 
 = Creating Schematics =
 
 Bomberman schematics can be created in one of two ways:
-# Select a region with the wooden axe and run <code>/bm create <game> wand</code>
-# Use WorldEdit to [https://www.minecraft-schematics.com/worldedit/tutorial/ save a schematic]. Then load the schematic using <code>/bm create <game> worldedit <schemname></code>
+# Select a region with the wooden axe and run <code>/bm create <game></code>
+# Use WorldEdit to [https://www.minecraft-schematics.com/worldedit/tutorial/ save a schematic]. Then load the schematic using <code>/bm create <game> -p=we -f=<schemname></code>
 
 '''Spawn points are defined by a sign with "[spawn]" written on it'''
 
@@ -16,6 +16,6 @@ Bomberman schematics can be created in one of two ways:
 
 Builtin bomberman schematics are located in <code>plugins/Bomberman/schematics/builtin</code>
 
-Schematics created using <code>/bm create <game> wand</code> are saved to <code>plugins/Bomberman/schematics/custom</code>
+Schematics created using a wand and <code>/bm create <game></code> are saved to <code>plugins/Bomberman/schematics/custom</code>
 
-Schematics created/loaded using <code>/bm create <game> worldedit ...</code> are located in <code>plugins/WorldEdit/schematics</code>
+Schematics created/loaded using <code>/bm create <game> -p=we ...</code> are located in <code>plugins/WorldEdit/schematics</code>
