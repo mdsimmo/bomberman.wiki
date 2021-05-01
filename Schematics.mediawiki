@@ -10,7 +10,7 @@ Bomberman schematics can be created in one of two ways:
 # Select a region with the wooden axe and run <code>/bm create <game></code>
 # Use WorldEdit to [https://www.minecraft-schematics.com/worldedit/tutorial/ save a schematic]. Then load the schematic using <code>/bm create <game> -p=we -f=<schemname></code>
 
-'''Spawn points are defined by a sign with "[spawn]" written on it'''
+'''Spawn points are defined by a sign with <code>[spawn]</code> written on it (including the braces)'''
 
 = File Locations =
 
