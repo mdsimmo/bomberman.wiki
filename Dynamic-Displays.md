@@ -1,4 +1,4 @@
-Bomberman supports the creation of dynamic data by exposing data through the [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) plugin. Some recommended plugins are [Holographic Extension](https://www.spigotmc.org/resources/holographicextension.18461/) and [SignLink](https://www.spigotmc.org/resources/signlink.39593/)
+Bomberman supports the creation of Join Signs and Holograms by exposing data through the [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) plugin. Some recommended plugins are [Holographic Extension](https://www.spigotmc.org/resources/holographicextension.18461/) and [SignLink](https://www.spigotmc.org/resources/signlink.39593/)
 
 Two placeholder variables exist in the format of:
 * `%bomberman_info_<game>_<stat>%`
