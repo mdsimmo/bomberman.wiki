@@ -249,29 +249,93 @@ Arguments can be used in functions:
 |             | `qty`: the amount of item
 | list        | _none_: same as `length`
 |             | `foreach`: see below
+|             | `sort`: see below
 |             | `filter`: see below
 |             | `get`: see below
 |             | `length`: the size of the list
 
 #### List Foreach
 
-`{list|foreach|path='format.list'|separator=' '}`
+`{list|foreach|<function>|separator=' '}`
 
-Expands the list by expanding the message in `path` with the item as `arg0` and the zero based index as `arg1`. Between each expansion, separator is concatenated.
+Expands the list by evaluating `function` to each item with `index` as the zero based index and `it` as the item. Between each expansion, separator is concatenated.
 
 For example:
 
-If in `messages.txt` we define:
+If `{list}` is a List object containing `["One", "Two", "Three"]`, then
 
-```
-my:
-  path: ({arg1}: {arg0})
-```
-
-Then, if `{list}` is a List object containing `["One", "Two", "Three"]`, then
-
-`[{list|foreach|my.path|, }]`
+`[{list|foreach|({!index}: {!it})|, }]`
 
 will return
 
 `[(0: One), (1: Two), (2: Three)]`
+
+Note the use of `!` after the opening braces. This delays the function from being evaluated before being passed to the foreach
+
+#### List Sort
+
+`{list|sort|<function>|...}`
+
+Sorts the list by applying `function` to each item and sorting alphabetically. The sorted list is returned so further list operations can be applied. `{it}` is the item in the list and `{index}` is the index.
+
+For example:
+
+If `{list}` is a List object containing `["One", "Two", "Three"]`, then
+
+`[{list|sort|{!#sub|{it}|1}|foreach|{!it}|, }]`
+
+will return (ordered by second character):
+
+`[Three, One, Two]`
+
+#### List Filter
+
+`{list|filter|<predicate>|...}`
+
+Filters elements in the list by applying `predicate` to each item and only keeping items that return a non empty string. `{it}` is the item in the list and `{index}` is the index.
+
+For example:
+
+If `{list}` is a List object containing `["One", "Two", "Three"]`, then
+
+`[{list|sort|{!#regex|{it}|[^Oo]|}|foreach|{!it}|, }]`
+
+will return (words containing `O`):
+
+`[One Two]`
+
+
+#### List Get
+
+`{list|get|<value>|<keyFunction>|<function>}`
+
+Finds the first item in the list where `keyFunction` is the `value`, and then applies `function` to the item. Both functions take `it` as the item and `index` as the index.
+
+If no match is made, an empty string is returned.
+
+If only one parameter is supplied, then both `keyFunction` and `function` are evaluated as `{!it}`.
+
+If two parameters are supplied, `keyFunction` is `{!it}`.
+
+For example:
+
+If `{list}` is a List object containing `["One", "Two", "Three"]`, then
+
+`{list|get|One}`
+
+will return:
+
+`One`
+
+`{list|get|One|Found: {!it}}`
+
+will return:
+
+Found: One
+
+
+`{list|get|wo|{!#sub|{it}|1}|Found: {!it}}`
+
+will return:
+
+Found: Two
