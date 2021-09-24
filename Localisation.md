@@ -11,7 +11,9 @@ Some messages have additional objects which are accessed as <code>{object|modifi
 
 Everything is case-insensitive.
 
-Use <code>\\</code> to escape special characters. Note, yaml also uses <code>\\</code> as an escape character when quoted with <code>"</code>, so you need to use <code>\\\\</code> to get a single <code>\\</code>
+Use <code>\\</code> to escape special characters. Note, yaml also uses <code>\\</code> as an escape character when quoted with <code>"</code>, so you need to use <code>\\\\</code> to get a single <code>\\</code>. 
+
+A entire brace can be escaped by adding a <code>!</code> after the opening brace. <code>{#green|{!#func|{#=|1+2}}}</code> is identical to <code>{#green|\\{#func\\|\\{#=\\|1+2\\}\\}}</code>. This is typically used with list functions to provide a delayed expansion.
 
 ## Functions
 
@@ -172,6 +174,16 @@ If the text is longer that the length, than the entire text is returned
 
 Same as `#padl`, but pads on the right side.
 
+### Rand
+
+`{#rand|min=0|max=1}`
+
+Returns a random floating point number between `min` (inclusive) and `max` (exclusive).
+
+* If no arguments are supplied, result is between 0 and 1.
+* If one argument given, result is between 0 and max
+* If two arguments given, result is between min and max 
+
 ### Custom Functions
 
 <code>{#|path|arg0|arg1|...}</code>
@@ -237,6 +249,8 @@ Arguments can be used in functions:
 |             | `qty`: the amount of item
 | list        | _none_: same as `length`
 |             | `foreach`: see below
+|             | `filter`: see below
+|             | `get`: see below
 |             | `length`: the size of the list
 
 #### List Foreach
