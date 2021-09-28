@@ -3,9 +3,9 @@ Bomberman supports the creation of Join Signs and Holograms by exposing data thr
 Two placeholder variables exist in the format of:
 * `%bomberman_info_<game>_<stat>%`
   * `<game>` is name of game
-  * `<stat>` is any of the localization parameters
+  * `<stat>` is any [[game's localization parameter|Localisation#sub-argument-lookup-chart]]
 * `%bomberman_msg_<msg>%`
-  *  `<msg>` is a custom localization message
+  *  `<msg>` is a custom [[localization message|Localisation]]
   * The message has two variables passed into it:
     * `{games}`: a list of all active games
     * `{player}`: the PlaceholderAPI reference player (if existing)
