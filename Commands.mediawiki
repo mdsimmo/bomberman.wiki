@@ -18,11 +18,21 @@ New arenas may be installed by dropping them into the WorldEdit schematics save 
 
 Also see [[Schematics]] for arena requirements.
 
-= Destroy =
+= Delete =
 
-<code>bm destroy <game></code>
+<code>bm delete <game></code>
 
-Destroys a game permanently. Cannot be undone.
+Deletes a game permanently. Cannot be undone.
+
+= Undo=
+
+<code>bm undo <game></code>
+
+Deletes a game permanently and reverts the world to before the schematic was built. Cannot be undone.
+
+The state of the world pre-building is only kept on the server for 10 minutes, after which, the command will no longer be usable.
+
+The command only stores games that were built using a schematic file (i.e. will not work with games built using a wand)
 
 = Start =
 
