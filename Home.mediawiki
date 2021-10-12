@@ -1,5 +1,6 @@
 * [[Quick Start]]
 * [[Commands]]
+* [[Permissions]]
 * [[Schematics]]
 * [[Localisation]]
 * [[Dynamic Displays]]
