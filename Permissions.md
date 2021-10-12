@@ -1,35 +1,86 @@
 ## Command Permissions
 
-| command         | permission            | default  |
-|-----------------|-----------------------|----------|
-| `/bm`           | `bomberman.bm`        | everyone |
-| `/bm join`      | `bomberman.join`      | everyone |
-| `/bm leave`     | `bomberman.leave`     | everyone |
-| `/bm info`      | `bomberman.info`      | everyone |
-| `/bm list`      | `bomberman.list`      | everyone |
-| `/bm start`     | `bomberman.start`     | ops      |
-| `/bm stop`      | `bomberman.stop`      | ops      |
-| `/bm reload`    | `bomberman.reload`    | ops      |
-| `/bm create`    | `bomberman.create`    | ops      |
-| `/bm destroy`   | `bomberman.destroy`   | ops      |
-| `/bm configure` | `bomberman.configure` | ops      |
+The following permissions are required for each command
+
+| command         | permission            | Default
+|-----------------|-----------------------|---------
+| `/bm`           | `bomberman.bm`        | Everyone
+| `/bm join`      | `bomberman.join`      | Everyone (from `bomberman.player`)
+| `/bm leave`     | `bomberman.leave`     | Everyone (from `bomberman.player`)
+| `/bm info`      | `bomberman.info`      | Everyone (from `bomberman.player`)
+| `/bm list`      | `bomberman.list`      | Everyone (from `bomberman.player`)
+| `/bm start`     | `bomberman.start`     | Ops (from `bomberman.operator`)
+| `/bm stop`      | `bomberman.stop`      | Ops (from `bomberman.operator`)
+| `/bm reload`    | `bomberman.reload`    | Ops (from `bomberman.operator`)
+| `/bm create`    | `bomberman.create`    | Ops (from `bomberman.dictator`)
+| `/bm destroy`   | `bomberman.destroy`   | Ops (from `bomberman.dictator`)
+| `/bm undo`      | `bomberman.undo`      | Ops (from `bomberman.dictator`)
+| `/bm configure` | `bomberman.configure` | Ops (from `bomberman.dictator`)
 
 ## Group Permissions
 
-* `bomberman.player`
-  * `bomberan.join`
-  * `bomberan.leave`
-  * `bomberman.list`
-  * `bomberman.info`
-* `bomberman.operator`
-  * `bomberman.start`
-  * `bomberman.stop`
-  * `bomberman.reload`
-* `bomberman.dictator`
-  * `bomberman.create`
-  * `bomberman.destroy`
-  * `bomberman.configure`
-* `bomberman.*`: 
-  * Everything
+<table>
+  <thead>
+    <tr>
+      <th>Group</th>
+      <th>Sub Permissions</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>bomberman.player</code></td>
+      <td>
+        <ul>
+          <li><code>bomberan.join</code></li>
+          <li><code>bomberan.leave</code></li>
+          <li><code>bomberan.list</code></li>
+          <li><code>bomberan.info</code></li>
+        </ul>
+      </td>
+      <td>Everyone</td>
+    </tr>
+    <tr>
+      <td><code>bomberman.operator</code></td>
+      <td>
+        <ul>
+          <li><code>bomberan.start</code></li>
+          <li><code>bomberan.stop</code></li>
+          <li><code>bomberan.reload</code></li>
+        </ul>
+      </td>
+      <td>Ops</td>
+    </tr>
+    <tr>
+      <td><code>bomberman.dictator</code></td>
+      <td>
+        <ul>
+          <li><code>bomberan.create</code></li>
+          <li><code>bomberan.destroy</code></li>
+          <li><code>bomberan.undo</code></li>
+          <li><code>bomberan.configure</code></li>
+        </ul>
+      </td>
+      <td>Ops</td>
+    </tr>
+    <tr>
+      <td><code>bomberman.*</code></td>
+      <td>
+        <ul>
+          <li><code>bomberan.player</code></li>
+          <li><code>bomberan.operator</code></li>
+          <li><code>bomberan.dictator</code></li>
+        </ul>
+      </td>
+      <td>Ops</td>
+    </tr>
+  </tbody>
+</table>
+
 
 Note: The higher level groups do NOT include the lower level groups (e.g granting `bomberman.dictator` does not grant `bomberman.player`)
+
+## Special Group
+All active players have `group.bomberman` applied. 
+
+This can used when setting up WorldGuard to prevent the region restrictions from affecting active players using `/rg addmember <region> g:bomberman`
