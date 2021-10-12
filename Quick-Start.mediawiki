@@ -23,4 +23,4 @@ Install like any other plugin:
 === World Guard ===
 Bomberman will NOT stop external players from destroying arenas. It is up to server owners to protect the region with, e.g. WorldGuard.
 
-All bomberman players have `group.bomberman` permission. Therefore, use `/rg addmember <region> g:bomberman` to not affect Bomberman players.
+All bomberman players have <code>group.bomberman</code> permission. Therefore, use <code>/rg addmember <region> g:bomberman</code> to not affect Bomberman players.
