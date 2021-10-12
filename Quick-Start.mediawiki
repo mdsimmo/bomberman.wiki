@@ -19,3 +19,8 @@ Install like any other plugin:
 === Items ===
 * TNT: place to blow stuff up
 * Gun Powder: explosion size is proportional to the quantity of gun powder held
+
+=== World Guard ===
+Bomberman will NOT stop external players from destroying arenas. It is up to server owners to protect the region with, e.g. WorldGuard.
+
+All bomberman players have `group.bomberman` permission. Therefore, use `/rg addmember <region> g:bomberman` to not affect Bomberman players.
