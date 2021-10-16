@@ -4,7 +4,7 @@
 
 === Installation ===
 Install like any other plugin:
-# Download the [http://dev.bukkit.org/bukkit-plugins/bomberman/files/ latest bomberman]
+# Download the [https://www.spigotmc.org/resources/bomberman.77616/history latest bomberman]
 # Stop the server
 # Move the downloaded file into the "plugin" directory
 # Start the server
