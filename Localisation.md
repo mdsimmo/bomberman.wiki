@@ -17,14 +17,39 @@ A entire brace can be escaped by adding a <code>!</code> after the opening brace
 
 ## Functions
 
-### Colors
-Messages can be colored like so:
+### Colours
+Messages can be coloured like so:
 
-    My message is {#Green|colored in {blue|{bold|many} different} colors}.
+    My message is {#Green|colored in {blue|{bold|many} different} colours}.
 
-The color values must match to the values specified in [Bukkit code](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html).
+Note that this is much better than using the [Minecraft formatting codes](http://minecraft.gamepedia.com/Formatting_codes) as it starts and ends colours and formats in the right places. Also, messages embedded into other messages will be formatted correctly.
 
-Note that this is much better than using the [Minecraft formatting codes](http://minecraft.gamepedia.com/Formatting_codes) as it starts and ends colors and formats in the right places. Also, messages embedded into other messages will be formatted correctly.
+The following colours and formats are possible:
+
+Colours:
+* aqua
+* black
+* blue
+* dark_aqua
+* dark_blue
+* dark_gray
+* dark_green
+* dark_purple
+* dark_red
+* gold
+* gray
+* green
+* light_purple
+* red
+* white
+* yellow
+
+These formats are available:
+* bold
+* italic
+* magic
+* strikethrough
+* underline
 
 ### Equations
 Math can be performed using
