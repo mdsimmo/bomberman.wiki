@@ -1,21 +1,16 @@
-A list of all commands:
-
 = Create =
-<code>bm create <game> [-wand] [-schem=...]</code>
+<code>bm create <game> -[g|w|t|s]</code>
 
-Creates a new game named <code>game</code>. Either `-wand` or `-schem` must be specified
+Creates a new game named <code>game</code>. One of the flags must be used to specify how to build the arena
 
 Flags:
-* `-wand`: Create an arena using the current wand selection.
-* `-schem`: copy an existing game/schematic
-  * `g:<name>`: copy an existing game
-  * `-t:<name>.game.zip`: copy a game in the templates folder
-  * `-we:<name>.schem`: copy a schematic from World Edit
+* <code>-w</code>: Create an arena using the current World Edit wand selection.
+* <code>-s=<file></code>: Use a schematic saved by World Edit
+* <code>-g:<game></code>: Copy an existing game
+* <code>-t:<name></code>: copy a game in the templates folder
 
-Bomberman templates are saved in <code>plugins/Bomberman/schematics/builtin/</code>
+Bomberman templates are saved in <code>plugins/Bomberman/games/templates/</code>.
 WorldEdit schematics are saved in <code>plugins/WorldEdit/schematics/</code>
-
-New arenas may be installed by dropping either a schematic into the WorldEdit schematics save folder (typically <code>plugins/WorldEdit/schematics/</code>), or copying a game to `plugins/Bomberman/games/templates/`
 
 Also see [[Schematics]] for arena requirements.
 
