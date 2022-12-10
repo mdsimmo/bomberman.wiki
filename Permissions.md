@@ -32,10 +32,10 @@ The following permissions are required for each command
       <td><code>bomberman.player</code></td>
       <td>
         <ul>
-          <li><code>bomberan.join</code></li>
-          <li><code>bomberan.leave</code></li>
-          <li><code>bomberan.list</code></li>
-          <li><code>bomberan.info</code></li>
+          <li><code>bomberman.join</code></li>
+          <li><code>bomberman.leave</code></li>
+          <li><code>bomberman.list</code></li>
+          <li><code>bomberman.info</code></li>
         </ul>
       </td>
       <td>Everyone</td>
@@ -44,9 +44,9 @@ The following permissions are required for each command
       <td><code>bomberman.operator</code></td>
       <td>
         <ul>
-          <li><code>bomberan.start</code></li>
-          <li><code>bomberan.stop</code></li>
-          <li><code>bomberan.reload</code></li>
+          <li><code>bomberman.start</code></li>
+          <li><code>bomberman.stop</code></li>
+          <li><code>bomberman.reload</code></li>
         </ul>
       </td>
       <td>Ops</td>
@@ -55,10 +55,10 @@ The following permissions are required for each command
       <td><code>bomberman.dictator</code></td>
       <td>
         <ul>
-          <li><code>bomberan.create</code></li>
-          <li><code>bomberan.destroy</code></li>
-          <li><code>bomberan.undo</code></li>
-          <li><code>bomberan.configure</code></li>
+          <li><code>bomberman.create</code></li>
+          <li><code>bomberman.destroy</code></li>
+          <li><code>bomberman.undo</code></li>
+          <li><code>bomberman.configure</code></li>
         </ul>
       </td>
       <td>Ops</td>
@@ -67,9 +67,9 @@ The following permissions are required for each command
       <td><code>bomberman.*</code></td>
       <td>
         <ul>
-          <li><code>bomberan.player</code></li>
-          <li><code>bomberan.operator</code></li>
-          <li><code>bomberan.dictator</code></li>
+          <li><code>bomberman.player</code></li>
+          <li><code>bomberman.operator</code></li>
+          <li><code>bomberman.dictator</code></li>
         </ul>
       </td>
       <td>Ops</td>
