@@ -50,11 +50,18 @@ Stops a game running. Kicks all players out. This will normally happen once all 
 
 Teleports the player into a spawn point. The contents of the player inventory will be restored when they leave.
 
+Flags:
+* <code>-t=<target></code>: Applies the command to the specified target. All [https://minecraft.fandom.com/wiki/Target_selectors target selectors] are supported. E.g: <code>/bm join @p[distance=..10]</code>. Requires additional permission of <code>bomberman.join.remote</code> which, by default, is given only to ops.
+
 = Leave =
 
 <code>bm leave</code>
 
 Leave the currently joined game. Returns the spawn inventory to the player.
+
+Flags:
+* <code>-t=<target></code>: Applies the command to the specified target. All [https://minecraft.fandom.com/wiki/Target_selectors target selectors] are supported. E.g: <code>/bm join @p[distance=..10]</code>. Requires additional permission of <code>bomberman.leave.remote</code> which, by default, is given only to ops.
+
 
 = List =
 
