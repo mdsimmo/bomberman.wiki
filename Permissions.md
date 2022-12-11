@@ -8,7 +8,7 @@ The following permissions are required for each command
 | `/bm join`      | `bomberman.join `          | Everyone (from `bomberman.player`)
 | `/bm join -t`   | `bomberman.join.remote`    | Ops (from `bomberman.remote`)
 | `/bm leave`     | `bomberman.leave`          | Everyone (from `bomberman.player`)
-| `/bm leave -t`   | `bomberman.leave.remote`  | Ops (from `bomberman.remote`)
+| `/bm leave -t`  | `bomberman.leave.remote`   | Ops (from `bomberman.remote`)
 | `/bm info`      | `bomberman.info`           | Everyone (from `bomberman.player`)
 | `/bm list`      | `bomberman.list`           | Everyone (from `bomberman.player`)
 | `/bm start`     | `bomberman.start`          | Ops (from `bomberman.operator`)
@@ -69,8 +69,8 @@ The following permissions are required for each command
       <td><code>bomberman.remote</code></td>
       <td>
         <ul>
-          <li><code>bomberman.join -t</code></li>
-          <li><code>bomberman.leave -t</code></li>
+          <li><code>bomberman.join.remote</code></li>
+          <li><code>bomberman.leave.remote</code></li>
         </ul>
       </td>
       <td>Ops</td>
