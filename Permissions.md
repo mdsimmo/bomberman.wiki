@@ -2,20 +2,22 @@
 
 The following permissions are required for each command
 
-| command         | permission            | Default
-|-----------------|-----------------------|---------
-| `/bm`           | `bomberman.bm`        | Everyone
-| `/bm join`      | `bomberman.join`      | Everyone (from `bomberman.player`)
-| `/bm leave`     | `bomberman.leave`     | Everyone (from `bomberman.player`)
-| `/bm info`      | `bomberman.info`      | Everyone (from `bomberman.player`)
-| `/bm list`      | `bomberman.list`      | Everyone (from `bomberman.player`)
-| `/bm start`     | `bomberman.start`     | Ops (from `bomberman.operator`)
-| `/bm stop`      | `bomberman.stop`      | Ops (from `bomberman.operator`)
-| `/bm reload`    | `bomberman.reload`    | Ops (from `bomberman.operator`)
-| `/bm create`    | `bomberman.create`    | Ops (from `bomberman.dictator`)
-| `/bm destroy`   | `bomberman.destroy`   | Ops (from `bomberman.dictator`)
-| `/bm undo`      | `bomberman.undo`      | Ops (from `bomberman.dictator`)
-| `/bm configure` | `bomberman.configure` | Ops (from `bomberman.dictator`)
+| command         | permission                 | Default
+|-----------------|----------------------------|---------
+| `/bm`           | `bomberman.bm`             | Everyone
+| `/bm join`      | `bomberman.join `          | Everyone (from `bomberman.player`)
+| `/bm join -t`   | `bomberman.join.remote`    | Ops (from `bomberman.remote`)
+| `/bm leave`     | `bomberman.leave`          | Everyone (from `bomberman.player`)
+| `/bm leave -t`   | `bomberman.leave.remote`  | Ops (from `bomberman.remote`)
+| `/bm info`      | `bomberman.info`           | Everyone (from `bomberman.player`)
+| `/bm list`      | `bomberman.list`           | Everyone (from `bomberman.player`)
+| `/bm start`     | `bomberman.start`          | Ops (from `bomberman.operator`)
+| `/bm stop`      | `bomberman.stop`           | Ops (from `bomberman.operator`)
+| `/bm reload`    | `bomberman.reload`         | Ops (from `bomberman.operator`)
+| `/bm create`    | `bomberman.create`         | Ops (from `bomberman.dictator`)
+| `/bm destroy`   | `bomberman.destroy`        | Ops (from `bomberman.dictator`)
+| `/bm undo`      | `bomberman.undo`           | Ops (from `bomberman.dictator`)
+| `/bm configure` | `bomberman.configure`      | Ops (from `bomberman.dictator`)
 
 ## Group Permissions
 
@@ -64,12 +66,23 @@ The following permissions are required for each command
       <td>Ops</td>
     </tr>
     <tr>
+      <td><code>bomberman.remote</code></td>
+      <td>
+        <ul>
+          <li><code>bomberman.join -t</code></li>
+          <li><code>bomberman.leave -t</code></li>
+        </ul>
+      </td>
+      <td>Ops</td>
+    </tr>
+    <tr>
       <td><code>bomberman.*</code></td>
       <td>
         <ul>
           <li><code>bomberman.player</code></li>
           <li><code>bomberman.operator</code></li>
           <li><code>bomberman.dictator</code></li>
+          <li><code>bomberman.remote</code></li>
         </ul>
       </td>
       <td>Ops</td>
