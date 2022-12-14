@@ -317,7 +317,7 @@ will return (ordered by second character):
 
 `{list|filter|<predicate>|...}`
 
-Filters elements in the list by applying `predicate` to each item and only keeping items that return a non empty string. `{it}` is the item in the list and `{index}` is the index.
+Filters elements in the list by applying `predicate` to each item and only keeping items that return a non empty, non zero string. `{it}` is the item in the list and `{index}` is the index.
 
 For example:
 
